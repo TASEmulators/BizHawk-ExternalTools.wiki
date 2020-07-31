@@ -33,10 +33,10 @@ tl;dr of changes since 2.4.2:
 	* As usual, a bunch of types were moved around (mostly from `BizHawk.Client.EmuHawk` to `BizHawk.Client.Common`). You may have to update your `using`s or `<Reference/>`s.
 * Add overloads for `IGuiApi.DrawImage`/`IGuiApi.DrawImageRegion` (fmr. `IGui.DrawImage`/`IGui.DrawImageRegion`) that take `Image`s instead of filenames. [commit](https://github.com/TASVideos/BizHawk/commit/e5efeb49acfe5130e07c086bf1f5a42d7c3ba9fc)
 * `IMovieApi.Length` (fmr. `IInputMovie.Length`) now returns `int` instead of `double`. [commit](https://github.com/TASVideos/BizHawk/commit/f2f2de8bddc0cd333f4ee64769528746e52fadc2)
-* Remove `IEmuClientApi.UnpauseEmulation` (fmr. `ClientApi.UnpauseEmulation`)—use `IEmuClientApi.Unpause`. [commit](https://github.com/TASVideos/BizHawk/commit/a74d657a2ae4473256e520aaa173821de3ae64cf)
+* Remove `IEmuClientApi.UnpauseEmulation` (fmr. `ClientApi.UnpauseEmulation`). It was a duplicate of `IEmuClientApi.Unpause`, so use that. [commit](https://github.com/TASVideos/BizHawk/commit/a74d657a2ae4473256e520aaa173821de3ae64cf)
 * Rename `IEmuClientApi.SetExtraPadding` (fmr. `ClientApi.SetExtraPadding`) to `SetClientExtraPadding`. [commit](https://github.com/TASVideos/BizHawk/commit/a74d657a2ae4473256e520aaa173821de3ae64cf)
-* Remove `IEmuClientApi.CloseEmulatorWithCode` (fmr. `ClientApi.CloseEmulatorWithCode`)—use `IEmuClientApi.CloseEmulator`. [commit](https://github.com/TASVideos/BizHawk/commit/9d1dfd71a1ef6927ade5460d93e3eedc1540bef6)
-* Remove `IEmuClientApi.RunningSystem` (fmr. `ClientApi.RunningSystem`)—use `IEmulationApi.GetSystemId`. [commit](https://github.com/TASVideos/BizHawk/commit/b77cd9a7bf96b3bba259ad877c2fe730993490d5)
+* Remove `IEmuClientApi.CloseEmulatorWithCode` (fmr. `ClientApi.CloseEmulatorWithCode`). `IEmuClientApi.CloseEmulator` now takes an optional exit code. [commit](https://github.com/TASVideos/BizHawk/commit/9d1dfd71a1ef6927ade5460d93e3eedc1540bef6)
+* Remove `IEmuClientApi.RunningSystem` (fmr. `ClientApi.RunningSystem`). This probably won't affect anyone, as `IEmulationApi.GetSystemId` is more accurate and has been available for a while. [commit](https://github.com/TASVideos/BizHawk/commit/b77cd9a7bf96b3bba259ad877c2fe730993490d5)
 
 # BizHawk 2.4.1/2.4.2
 
