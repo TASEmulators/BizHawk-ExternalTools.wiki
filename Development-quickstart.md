@@ -26,6 +26,17 @@ If you'd prefer to learn by example, you can look at the [HelloWorld tool](https
 tl;dr of changes since 2.4.2:
 * `IToolForm` (which `IExternalToolForm` inherits from) was changed so all the update callbacks are now consolidated. This should make it easier to manage once-per-frame processing. [commit 1](https://github.com/TASVideos/BizHawk/commit/ea634daa7c9499a8ecbdd5508340b4b46d9e82ba), [commit 2](https://github.com/TASVideos/BizHawk/commit/2c0d6dc32ef964f8aa02fbda343aa3f3802c6574)
 * You can now ship dependencies! A `string[]` parameter `LoadAssemblyFiles` was added to `[ExternalTool]`, just put the filenames in there. Make sure your users put the extra assemblies in the ext. tool dir alongside your tool before they try loading it. [commit](https://github.com/TASVideos/BizHawk/commit/8c005e6ffab5c0cda8672cce789a5622d1ea6cfe)
+* (no commits for these sorry, they're all over the place)
+	* Rename API types: `IComm` to `ICommApi`, `IEmu` to `IEmulationApi`, `IGameInfo` to `IGameInfoApi`, `IGui` to `IGuiApi`, `IInput` to `IInputApi`, `IInputMovie` to `IMovieApi`, `IJoypad` to `IJoypadApi`, `IMem` to `IMemoryApi`, `IMemEvents` to `IMemoryEventsApi`, `IMemorySaveState` to `IMemorySaveStateApi`, `ISaveState` to `ISaveStateApi`, `ISql` to `ISQLiteApi`, `ITool` to `IToolApi`, and `IUserData` to `IUserDataApi`.
+	* Replace `ClientApi` with `IEmuClientApi` (which is an `IExternalApi`; a static `ClientApi` is still present to make migration easier).
+	* Remove most of `ICommApi` (fmr. `IComm`), and expose the helper classes which were previously used in their implementations.
+	* As usual, a bunch of types were moved around (mostly from `BizHawk.Client.EmuHawk` to `BizHawk.Client.Common`). You may have to update your `using`s or `<Reference/>`s.
+* Add overloads for `IGuiApi.DrawImage`/`IGuiApi.DrawImageRegion` (fmr. `IGui.DrawImage`/`IGui.DrawImageRegion`) that take `Image`s instead of filenames. [commit](https://github.com/TASVideos/BizHawk/commit/e5efeb49acfe5130e07c086bf1f5a42d7c3ba9fc)
+* `IMovieApi.Length` (fmr. `IInputMovie.Length`) now returns `int` instead of `double`. [commit](https://github.com/TASVideos/BizHawk/commit/f2f2de8bddc0cd333f4ee64769528746e52fadc2)
+* Remove `IEmuClientApi.UnpauseEmulation` (fmr. `ClientApi.UnpauseEmulation`)—use `IEmuClientApi.Unpause`. [commit](https://github.com/TASVideos/BizHawk/commit/a74d657a2ae4473256e520aaa173821de3ae64cf)
+* Rename `IEmuClientApi.SetExtraPadding` (fmr. `ClientApi.SetExtraPadding`) to `SetClientExtraPadding`. [commit](https://github.com/TASVideos/BizHawk/commit/a74d657a2ae4473256e520aaa173821de3ae64cf)
+* Remove `IEmuClientApi.CloseEmulatorWithCode` (fmr. `ClientApi.CloseEmulatorWithCode`)—use `IEmuClientApi.CloseEmulator`. [commit](https://github.com/TASVideos/BizHawk/commit/9d1dfd71a1ef6927ade5460d93e3eedc1540bef6)
+* Remove `IEmuClientApi.RunningSystem` (fmr. `ClientApi.RunningSystem`)—use `IEmulationApi.GetSystemId`. [commit](https://github.com/TASVideos/BizHawk/commit/b77cd9a7bf96b3bba259ad877c2fe730993490d5)
 
 # BizHawk 2.4.1/2.4.2
 
