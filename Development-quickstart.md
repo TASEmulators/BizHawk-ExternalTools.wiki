@@ -27,7 +27,21 @@ tl;dr of changes since 2.4.2:
 * `IToolForm` (which `IExternalToolForm` inherits from) was changed so all the update callbacks are now consolidated. This should make it easier to manage once-per-frame processing. [commit 1](https://github.com/TASVideos/BizHawk/commit/ea634daa7c9499a8ecbdd5508340b4b46d9e82ba), [commit 2](https://github.com/TASVideos/BizHawk/commit/2c0d6dc32ef964f8aa02fbda343aa3f3802c6574)
 * You can now ship dependencies! A `string[]` parameter `LoadAssemblyFiles` was added to `[ExternalTool]`, just put the filenames in there. Make sure your users put the extra assemblies in the ext. tool dir alongside your tool before they try loading it. [commit](https://github.com/TASVideos/BizHawk/commit/8c005e6ffab5c0cda8672cce789a5622d1ea6cfe)
 * (no commits for these sorry, they're all over the place)
-	* Rename API types: `IComm` to `ICommApi`, `IEmu` to `IEmulationApi`, `IGameInfo` to `IGameInfoApi`, `IGui` to `IGuiApi`, `IInput` to `IInputApi`, `IInputMovie` to `IMovieApi`, `IJoypad` to `IJoypadApi`, `IMem` to `IMemoryApi`, `IMemEvents` to `IMemoryEventsApi`, `IMemorySaveState` to `IMemorySaveStateApi`, `ISaveState` to `ISaveStateApi`, `ISql` to `ISQLiteApi`, `ITool` to `IToolApi`, and `IUserData` to `IUserDataApi`.
+	* Rename API types:
+		* `IComm` => `ICommApi`
+		* `IEmu` => `IEmulationApi`
+		* `IGameInfo` => `IGameInfoApi`
+		* `IGui` => `IGuiApi`
+		* `IInput` => `IInputApi`
+		* `IInputMovie` => `IMovieApi`
+		* `IJoypad` => `IJoypadApi`
+		* `IMem` => `IMemoryApi`
+		* `IMemEvents` => `IMemoryEventsApi`
+		* `IMemorySaveState` => `IMemorySaveStateApi`
+		* `ISaveState` => `ISaveStateApi`
+		* `ISql` => `ISQLiteApi`
+		* `ITool` => `IToolApi`
+		* `IUserData` => `IUserDataApi`
 	* Replace `ClientApi` with `IEmuClientApi` (which is an `IExternalApi`; a static `ClientApi` is still present to make migration easier).
 	* Remove most of `ICommApi` (fmr. `IComm`), and expose the helper classes which were previously used in their implementations.
 	* As usual, a bunch of types were moved around (mostly from `BizHawk.Client.EmuHawk` to `BizHawk.Client.Common`). You may have to update your `using`s or `<Reference/>`s.
