@@ -28,20 +28,20 @@ tl;dr of changes since 2.4.2:
 * You can now ship dependencies! A `string[]` parameter `LoadAssemblyFiles` was added to `[ExternalTool]`, just put the filenames in there. Make sure your users put the extra assemblies in the ext. tool dir alongside your tool before they try loading it. [commit](https://github.com/TASVideos/BizHawk/commit/8c005e6ffab5c0cda8672cce789a5622d1ea6cfe)
 * (no commits for these sorry, they're all over the place)
 	* Rename API types:
-		* `IComm` => `ICommApi`
-		* `IEmu` => `IEmulationApi`
-		* `IGameInfo` => `IGameInfoApi`
-		* `IGui` => `IGuiApi`
-		* `IInput` => `IInputApi`
-		* `IInputMovie` => `IMovieApi`
-		* `IJoypad` => `IJoypadApi`
-		* `IMem` => `IMemoryApi`
-		* `IMemEvents` => `IMemoryEventsApi`
-		* `IMemorySaveState` => `IMemorySaveStateApi`
-		* `ISaveState` => `ISaveStateApi`
-		* `ISql` => `ISQLiteApi`
-		* `ITool` => `IToolApi`
-		* `IUserData` => `IUserDataApi`
+		* `IComm` ⟹ `ICommApi`
+		* `IEmu` ⟹ `IEmulationApi`
+		* `IGameInfo` ⟹ `IGameInfoApi`
+		* `IGui` ⟹ `IGuiApi`
+		* `IInput` ⟹ `IInputApi`
+		* `IInputMovie` ⟹ `IMovieApi`
+		* `IJoypad` ⟹ `IJoypadApi`
+		* `IMem` ⟹ `IMemoryApi`
+		* `IMemEvents` ⟹ `IMemoryEventsApi`
+		* `IMemorySaveState` ⟹ `IMemorySaveStateApi`
+		* `ISaveState` ⟹ `ISaveStateApi`
+		* `ISql` ⟹ `ISQLiteApi`
+		* `ITool` ⟹ `IToolApi`
+		* `IUserData` ⟹ `IUserDataApi`
 	* Replace `ClientApi` with `IEmuClientApi` (which is an `IExternalApi`; a static `ClientApi` is still present to make migration easier).
 	* Remove most of `ICommApi` (fmr. `IComm`), and expose the helper classes which were previously used in their implementations.
 	* As usual, a bunch of types were moved around (mostly from `BizHawk.Client.EmuHawk` to `BizHawk.Client.Common`). You may have to update your `using`s or `<Reference/>`s.
