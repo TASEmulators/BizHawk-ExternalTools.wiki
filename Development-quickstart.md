@@ -10,22 +10,11 @@ Looking to make your own external tool? All you need is a bit of C# experience a
 	* Building from source is optional, you only need the pre-built assemblies. If you don't have it already, the download pages are: [2.4.2](https://github.com/TASVideos/BizHawk/releases/tag/2.4.2), [2.4](https://github.com/TASVideos/BizHawk/releases/tag/2.4)
 
 Then follow the instructions for your chosen version of BizHawk. Jump to:
-* [2.5.1 dev builds](#bizhawk-251-dev-builds)
 * [2.5](#bizhawk-25)
+* [2.5.1 dev builds](#bizhawk-251-dev-builds)
 * [2.4.1/2.4.2](#bizhawk-241242)
 * [2.3.3/2.4](#bizhawk-23324)
 * ~~earlier versions~~ you're on your own for that
-
-# BizHawk 2.5.1 dev builds
-
-**(Please bear in mind that changes to ApiHawk in dev builds may not make it into the next release.)**
-
-If you'd prefer to learn by example, you can look at the [HelloWorld tool](https://github.com/TASVideos/BizHawk/tree/master/ExternalToolProjects/HelloWorld) in the BizHawk repo.
-
-(TODO: actual instructions to come --yoshi)
-
-tl;dr of changes since 2.5:
-* (nothing yet)
 
 # BizHawk 2.5
 
@@ -61,6 +50,17 @@ tl;dr of changes since 2.4.2:
 * Rename `IEmuClientApi.SetExtraPadding` (fmr. `ClientApi.SetExtraPadding`) to `SetClientExtraPadding`. [commit](https://github.com/TASVideos/BizHawk/commit/a74d657a2ae4473256e520aaa173821de3ae64cf)
 * Remove `IEmuClientApi.CloseEmulatorWithCode` (fmr. `ClientApi.CloseEmulatorWithCode`). `IEmuClientApi.CloseEmulator` now takes an optional exit code. [commit](https://github.com/TASVideos/BizHawk/commit/9d1dfd71a1ef6927ade5460d93e3eedc1540bef6)
 * Remove `IEmuClientApi.RunningSystem` (fmr. `ClientApi.RunningSystem`). This probably won't affect anyone, as `IEmulationApi.GetSystemId` is more accurate and has been available for a while. [commit](https://github.com/TASVideos/BizHawk/commit/b77cd9a7bf96b3bba259ad877c2fe730993490d5)
+
+# BizHawk 2.5.1 dev builds
+
+**(Please bear in mind that changes to ApiHawk in dev builds may not make it into the next release.)**
+
+If you'd prefer to learn by example, you can look at the [HelloWorld tool](https://github.com/TASVideos/BizHawk/tree/master/ExternalToolProjects/HelloWorld) in the BizHawk repo.
+
+(TODO: actual instructions to come --yoshi)
+
+tl;dr of changes since 2.5:
+* (nothing yet)
 
 # BizHawk 2.4.1/2.4.2
 
