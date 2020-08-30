@@ -10,16 +10,26 @@ Looking to make your own external tool? All you need is a bit of C# experience a
 	* Building from source is optional, you only need the pre-built assemblies. If you don't have it already, the download pages are: [2.4.2](https://github.com/TASVideos/BizHawk/releases/tag/2.4.2), [2.4](https://github.com/TASVideos/BizHawk/releases/tag/2.4)
 
 Then follow the instructions for your chosen version of BizHawk. Jump to:
-* [2.5 dev builds](#bizhawk-25-dev-builds)
+* [2.5.1 dev builds](#bizhawk-251-dev-builds)
+* [2.5](#bizhawk-25)
 * [2.4.1/2.4.2](#bizhawk-241242)
 * [2.3.3/2.4](#bizhawk-23324)
 * ~~earlier versions~~ you're on your own for that
 
-# BizHawk 2.5 dev builds
+# BizHawk 2.5.1 dev builds
 
 **(Please bear in mind that changes to ApiHawk in dev builds may not make it into the next release.)**
 
 If you'd prefer to learn by example, you can look at the [HelloWorld tool](https://github.com/TASVideos/BizHawk/tree/master/ExternalToolProjects/HelloWorld) in the BizHawk repo.
+
+(TODO: actual instructions to come --yoshi)
+
+tl;dr of changes since 2.5:
+* (nothing yet)
+
+# BizHawk 2.5
+
+If you'd prefer to learn by example, you can look at the [HelloWorld tool](https://github.com/TASVideos/BizHawk/tree/5b93ef14dc613417eb937c1f793dd2dfb851d717/ExternalToolProjects/HelloWorld) in the BizHawk repo.
 
 (TODO: actual instructions to come --yoshi)
 
