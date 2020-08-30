@@ -7,7 +7,7 @@ Looking to make your own external tool? All you need is a bit of C# experience a
 	* On any platform, [JetBrains Rider](https://jetbrains.com/rider) (requires licence / product key) or [VS Code](https://code.visualstudio.com) may also be used.
 	* You can theoretically use any IDE or text editor, vi for example, and build using the dotnet CLI. This is a bad idea for beginners.
 * BizHawk
-	* Building from source is optional, you only need the pre-built assemblies. If you don't have it already, the download pages are: [2.4.2](https://github.com/TASVideos/BizHawk/releases/tag/2.4.2), [2.4](https://github.com/TASVideos/BizHawk/releases/tag/2.4)
+	* Building from source is optional, you only need the pre-built assemblies. If you don't have it already, the download pages are: [2.5](https://github.com/TASVideos/BizHawk/releases/tag/2.5), [2.4.2](https://github.com/TASVideos/BizHawk/releases/tag/2.4.2), [2.4](https://github.com/TASVideos/BizHawk/releases/tag/2.4)
 
 Then follow the instructions for your chosen version of BizHawk. Jump to:
 * [2.5](#bizhawk-25)
