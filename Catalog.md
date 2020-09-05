@@ -3,12 +3,12 @@ Jump to:
 * [Ecco_BizHawkTool by Upthorn](#ecco_bizhawktool)
 
 # Bk2Exporter
-by [Team TASBot](https://tas.bot)
+by YoshiRulz for [Team TASBot](https://tas.bot)
 
 Exports BizHawk movies `.bk2` to other formats, currently only `.gbi` and `.lsmv`. EmuHawk has the equivalent import functionality built-in.
 
-* for BizHawk 2.4: ~~binaries~~, [upstream source](https://gitlab.com/tasbot/movie-manip/-/tree/master/Bk2Exporter)
-* for BizHawk 2.5 dev builds (outdated): [upstream source](https://gitlab.com/tasbot/movie-manip/-/tree/dev-bh25dev/Bk2Exporter)
+* for BizHawk 2.5: ~~binaries~~, [upstream source](https://gitlab.com/tasbot/movie-manip/-/tree/hawk-2.5/Bk2Exporter)
+* for BizHawk 2.4: [upstream source](https://gitlab.com/tasbot/movie-manip/-/tree/hawk-2.4/Bk2Exporter)
 
 # Ecco_BizHawkTool
 by [Upthorn](https://github.com/upthorn)
