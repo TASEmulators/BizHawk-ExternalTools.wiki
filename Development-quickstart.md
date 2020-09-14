@@ -7,16 +7,16 @@ Looking to make your own external tool? All you need is a bit of C# experience a
 	* On any platform, [JetBrains Rider](https://jetbrains.com/rider) (requires licence / product key) or [VS Code](https://code.visualstudio.com) may also be used.
 	* You can theoretically use any IDE or text editor, vi for example, and build using the dotnet CLI. This is a bad idea for beginners.
 * BizHawk
-	* Building from source is optional, you only need the pre-built assemblies. If you don't have it already, the download pages are: [2.5](https://github.com/TASVideos/BizHawk/releases/tag/2.5), [2.4.2](https://github.com/TASVideos/BizHawk/releases/tag/2.4.2), [2.4](https://github.com/TASVideos/BizHawk/releases/tag/2.4)
+	* Building from source is optional, you only need the pre-built assemblies. If you don't have it already, the download pages are: [2.5.1](https://github.com/TASVideos/BizHawk/releases/tag/2.5.1), [2.4.2](https://github.com/TASVideos/BizHawk/releases/tag/2.4.2), [2.4](https://github.com/TASVideos/BizHawk/releases/tag/2.4)
 
 Then follow the instructions for your chosen version of BizHawk. Jump to:
-* [2.5](#bizhawk-25)
-* [2.5.1 dev builds](#bizhawk-251-dev-builds)
+* [2.5/2.5.1](#bizhawk-25251)
+* [2.5.2 dev builds](#bizhawk-252-dev-builds)
 * [2.4.1/2.4.2](#bizhawk-241242)
 * [2.3.3/2.4](#bizhawk-23324)
 * ~~earlier versions~~ you're on your own for that
 
-# BizHawk 2.5
+# BizHawk 2.5/2.5.1
 
 If you'd prefer to learn by example, you can look at the [HelloWorld tool](https://github.com/TASVideos/BizHawk/tree/5b93ef14dc613417eb937c1f793dd2dfb851d717/ExternalToolProjects/HelloWorld) in the BizHawk repo.
 
@@ -60,7 +60,8 @@ If you'd prefer to learn by example, you can look at the [HelloWorld tool](https
 (TODO: actual instructions to come --yoshi)
 
 tl;dr of changes since 2.5:
-* (nothing yet)
+* Change signatures of some `IJoypadApi` methods to use `IDictionary<,>` instead of `Dictionary<,>`. [commit](https://github.com/TASVideos/BizHawk/commit/e77631922e6cc8b7767c474d01fe7105759b0500)
+* Change signatures of some `IJoypadApi` methods to use `int?` instead of `float?` or `float`. [commit](https://github.com/TASVideos/BizHawk/commit/e77631922e6cc8b7767c474d01fe7105759b0500)
 
 # BizHawk 2.4.1/2.4.2
 
