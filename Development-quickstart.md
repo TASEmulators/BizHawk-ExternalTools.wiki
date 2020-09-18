@@ -51,7 +51,7 @@ tl;dr of changes since 2.4.2:
 * Remove `IEmuClientApi.CloseEmulatorWithCode` (fmr. `ClientApi.CloseEmulatorWithCode`). `IEmuClientApi.CloseEmulator` now takes an optional exit code. [commit](https://github.com/TASVideos/BizHawk/commit/9d1dfd71a1ef6927ade5460d93e3eedc1540bef6)
 * Remove `IEmuClientApi.RunningSystem` (fmr. `ClientApi.RunningSystem`). This probably won't affect anyone, as `IEmulationApi.GetSystemId` is more accurate and has been available for a while. [commit](https://github.com/TASVideos/BizHawk/commit/b77cd9a7bf96b3bba259ad877c2fe730993490d5)
 
-# BizHawk 2.5.1 dev builds
+# BizHawk 2.5.2 dev builds
 
 **(Please bear in mind that changes to ApiHawk in dev builds may not make it into the next release.)**
 
