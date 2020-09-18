@@ -15,4 +15,34 @@ The rest of this guide is aimed at 2.5.1. You may be able to follow along while 
 
 # BizHawk 2.5/2.5.1
 
-TODO
+First, we need a new folder with *project* file in it. Calling your tool `MyTool`, create/move/rename stuff until it looks like this:
+> Note for Windows users: If file extensions are hidden in File Explorer (as is the default) then you may end up with a file called `MyTool.csproj.txt`, which won't work.
+```
+MyTool
+├─ BizHawk
+│   └─ EmuHawk.exe
+└─ src
+    └─ MyTool.csproj
+```
+
+Paste this into `MyTool.csproj`:
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<LangVersion>8.0</LangVersion>
+		<Nullable>enable</Nullable>
+		<TargetFramework>net48</TargetFramework>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.0" PrivateAssets="all" />
+		<Reference Include="System.Windows.Forms" />
+		<Reference Include="BizHawk.Client.Common" HintPath="$(ProjectDir)../BizHawk/dll/BizHawk.Client.Common.dll" />
+		<Reference Include="BizHawk.Client.EmuHawk" HintPath="$(ProjectDir)../BizHawk/EmuHawk.exe" />
+		<Reference Include="BizHawk.Common" HintPath="$(ProjectDir)../BizHawk/dll/BizHawk.Common.dll" />
+		<Reference Include="BizHawk.WinForms.Controls" HintPath="$(ProjectDir)../BizHawk/dll/BizHawk.WinForms.Controls.dll" />
+	</ItemGroup>
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Copy SourceFiles="$(OutputPath)$(MSBuildProjectName).dll" DestinationFolder="$(ProjectDir)../BizHawk/ExternalTools" />
+	</Target>
+</Project>
+```
