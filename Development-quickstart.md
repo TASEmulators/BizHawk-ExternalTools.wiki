@@ -11,7 +11,7 @@ Looking to make your own external tool? All you need is a bit of C# experience a
 
 The rest of this guide is aimed at 2.5.1. You may be able to follow along while referencing an older version, but this is not recommended.
 
-(Looking for the changelogs? They've moved [here](/Partial-changelog-for-ApiHawk).)
+(Looking for the changelogs? They've moved [here](Partial-changelog-for-ApiHawk).)
 
 # BizHawk 2.5/2.5.1
 
