@@ -56,7 +56,7 @@ If you intend to use Git, turn `MyTool` into a repo now. Add `/src/bin` and `/sr
 # Compilation workflow
 
 You can now open `MyTool.csproj` in your IDE and let it build up various caches.
-> Note for Rider users: At time of writing, the latest version of Rider generates ".NET Native" run configurations when importing projects. These only work if the project targets .NET Core, but ext. tools do not. Remove the configuration(s) and create a "Native Executable" configuration that calls a shell script—see below for an example script.
+> Note for Rider users: At time of writing, the latest version of Rider generates ".NET Native" run configurations when importing projects. These only work if the project targets .NET Core, but ext. tools do not. Remove the configuration(s) and create a "Native Executable" configuration that calls a shell script like the one below.
 
 There are no source files in your project, but you can build and run now if you want.
 
