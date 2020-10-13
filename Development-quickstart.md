@@ -135,3 +135,5 @@ namespace Net.MyStuff.MyTool
 	}
 }
 ```
+
+As of 2.5.2, the execution order when loading an ext. tool is: `Activator.CreateInstance` / default constructor, `Form.Owner` prop setter, `ApiInjector.UpdateApis` (`[RequiredService]`/`[OptionalService]` props), `ServiceInjector.UpdateServices` (`[RequiredApi]`/`[OptionalApi]` props), setters of props inherited from `ToolFormBase`, `IToolFormAutoConfig` stuff, `[ConfigPersist]` stuff, `Form.Restart`, `Form.Show`
