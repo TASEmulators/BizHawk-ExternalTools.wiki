@@ -1,6 +1,6 @@
 This wiki was created to showcase community-made '*external tools*' for EmuHawk (the [BizHawk](https://github.com/TASVideos/BizHawk) project's multi-system emulator). Join this Discord server to chat with other external tool and Lua script developers:
 
-[![Discord | BizHawk Scripters' Forum](https://img.shields.io/badge/Discord-BizHawk_Scripters'_Forum-%237289DA.svg?logo=discord)](https://discord.com/channels/776920782584152134/776940861816438784/779275245755957288)
+[![Discord | BizHawk Scripters' Forum](https://img.shields.io/badge/Discord-BizHawk_Scripters'_Forum-%237289DA.svg?logo=discord)](https://discord.gg/UPhN4um3px)
 
 The other pages on this wiki are listed in the sidebar.
 
