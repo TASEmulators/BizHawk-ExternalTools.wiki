@@ -1,7 +1,7 @@
 Looking to make your own external tool? All you need is a bit of C# experience and the following:
-* .NET Core SDK 3.1
+* .NET Core SDK 3.1 (or 5)
 	* on Linux: usually `dotnet-sdk-3.1`, full instructions on [MSDN](https://docs.microsoft.com/en-gb/dotnet/core/install/linux)
-	* on Windows: comes with VS2019, or can be [downloaded separately](https://dotnet.microsoft.com/download/dotnet-core/3.1), full instructions on [MSDN](https://docs.microsoft.com/en-gb/dotnet/core/install/windows#sdk-information)
+	* on Windows: comes with VS2019, or can be [downloaded separately](https://dotnet.microsoft.com/download/dotnet/5.0), full instructions on [MSDN](https://docs.microsoft.com/en-gb/dotnet/core/install/windows#sdk-information)
 * A C#/.NET IDE
 	* On Windows, Microsoft's [Visual Studio 2019](https://visualstudio.microsoft.com/vs) is recommended for working with BizHawk. The Community edition is free for anyone with a Microsoft account.
 	* On any platform, [JetBrains Rider](https://jetbrains.com/rider) (requires license / product key) or [VS Code](https://code.visualstudio.com) may also be used.
