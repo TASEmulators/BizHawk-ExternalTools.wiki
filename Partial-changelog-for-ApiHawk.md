@@ -1,5 +1,8 @@
-2.5.1 to 2.5.2 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
-* (none yet)
+2.5.2 to 2.5.3 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+* Added get-only prop `IToolApi.AvailableTools` of type `IEnumerable<Type>`. [commit](https://github.com/TASVideos/BizHawk/commit/939cd1bcaf35f2597b8e7d59cad63a9370411bef)
+
+2.5.1 to 2.5.2:
+* (no changes)
 
 2.5 to 2.5.1:
 * Change signatures of some `IJoypadApi` methods to use `IDictionary<,>` instead of `Dictionary<,>`. [commit](https://github.com/TASVideos/BizHawk/commit/99440b609527dd535b1c8c20119fd9662e26bc7a)
