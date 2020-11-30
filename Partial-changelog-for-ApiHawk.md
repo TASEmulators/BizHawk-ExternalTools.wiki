@@ -1,5 +1,6 @@
 2.5.2 to 2.5.3 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
 * Added get-only prop `IToolApi.AvailableTools` of type `IEnumerable<Type>`. [commit](https://github.com/TASVideos/BizHawk/commit/939cd1bcaf35f2597b8e7d59cad63a9370411bef)
+* Allow disabling frame skip by passing `0` to `IEmuClient.FrameSkip`. [commit](https://github.com/TASVideos/BizHawk/commit/a1ccac4d67a4baf6d7aaf415522e30963573ef95)
 
 2.5.1 to 2.5.2:
 * (no changes)
