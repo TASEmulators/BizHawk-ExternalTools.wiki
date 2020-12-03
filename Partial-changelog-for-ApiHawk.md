@@ -3,6 +3,7 @@
 * Add get-only prop `IToolApi.AvailableTools` of type `IEnumerable<Type>`. [commit](https://github.com/TASVideos/BizHawk/commit/939cd1bcaf35f2597b8e7d59cad63a9370411bef)
 * Allow disabling frame skip by passing `0` to `IEmuClient.FrameSkip`. [commit](https://github.com/TASVideos/BizHawk/commit/a1ccac4d67a4baf6d7aaf415522e30963573ef95)
 * Removed parameter from internal-use method `IEmuClient.OnRomLoaded` and removed internal-use method `IEmuClient.UpdateEmulatorAndVP`. [commit](https://github.com/TASVideos/BizHawk/commit/a393c7d3684f6570e25bcb7301fc80d96a770fa4)
+* Allow ext. tools to have a single prop `ApiContainer? _apiContainer` which is set by EmuHawk instead of multiple `[RequiredApi]` props. [commit](https://github.com/TASVideos/BizHawk/commit/d4349aefd4b4f1dc8522ad08deb30e58ed360889)
 * PLANNED FUTURE CHANGE: `ClientApi` (the static one) will be removed in the next major release (2.6). Make sure you're using an *instance* of `IEmuClientApi`!
 
 2.5.1 to 2.5.2:
