@@ -2,9 +2,10 @@
 * meta: The .NET 5 SDK is now required for working with BizHawk. The VS installer will automatically include this with VS2019 updates.
 * Add get-only prop `IToolApi.AvailableTools` of type `IEnumerable<Type>`. [commit](https://github.com/TASVideos/BizHawk/commit/939cd1bcaf35f2597b8e7d59cad63a9370411bef)
 * Allow disabling frame skip by passing `0` to `IEmuClient.FrameSkip`. [commit](https://github.com/TASVideos/BizHawk/commit/a1ccac4d67a4baf6d7aaf415522e30963573ef95)
-* Removed parameter from internal-use method `IEmuClient.OnRomLoaded` and removed internal-use method `IEmuClient.UpdateEmulatorAndVP`. [commit](https://github.com/TASVideos/BizHawk/commit/a393c7d3684f6570e25bcb7301fc80d96a770fa4)
+* Remove parameter from internal-use method `IEmuClient.OnRomLoaded`, and remove internal-use method `IEmuClient.UpdateEmulatorAndVP`. [commit](https://github.com/TASVideos/BizHawk/commit/a393c7d3684f6570e25bcb7301fc80d96a770fa4)
 * Allow ext. tools to have a single prop `ApiContainer? _apiContainer` which is set by EmuHawk, so multiple `[RequiredApi]` props can be replaced with one. [commit](https://github.com/TASVideos/BizHawk/commit/d4349aefd4b4f1dc8522ad08deb30e58ed360889)
 * Change `Type IToolApi.GetTool()` to `IToolForm IToolApi.GetTool()` (it now returns the tool instance as expected, instead of the type). [commit](https://github.com/TASVideos/BizHawk/commit/a5fd5f5d78b6afb9b19545c73e49955395518ce2)
+* Add get-only prop `IMemoryApi.MainMemoryName` of type `string`. As the main memory domain isn't always the first one, using this prop will guarantee using the correct domain (this brings feature-parity with Lua as the `mainmemory` lib has always done this). [commit](https://github.com/TASVideos/BizHawk/commit/90c0214d5ea09108d79f39b5f42fd6f2f1a69479)
 * PLANNED FUTURE CHANGE: `ClientApi` (the static one) will be removed in the next major release (2.6). Make sure you're using an *instance* of `IEmuClientApi`!
 
 2.5.1 to 2.5.2:
