@@ -11,6 +11,9 @@
 * Add get-only prop `IMemoryApi.MainMemoryName` of type `string`. As the main memory domain isn't always the first one, using this prop will guarantee using the correct domain (this brings feature-parity with Lua as the `mainmemory` lib has always done this). [commit](https://github.com/TASVideos/BizHawk/commit/90c0214d5ea09108d79f39b5f42fd6f2f1a69479)
 * Removed `ClientApi` (the static one). Make sure you're using an *instance* of `IEmuClientApi`! [commit](https://github.com/TASVideos/BizHawk/commit/db7150642a0385e5a97cc891fb85c2380b4f9ca5)
 * Removed `[BizHawkExternalTool]` and `[BizHawkExternalToolUsage]` (previously deprecated in favour of `[ExternalTool]` and `[ExternalToolApplicability.*]`). [commit](https://github.com/TASVideos/BizHawk/commit/b8a072012146078f7af247152a3be1e3913e6ffb)
+* Added an enum param to most `IGuiApi` methods, which is the surface on which to draw. Passing this for *every draw call* is a bit annoying though, so there's also... [commit](https://github.com/TASVideos/BizHawk/commit/7749d02382d1c9e682cbd28ff3dd3240e5b91227)
+* Added `IGuiApi.WithSurface`, which takes an enum (the surface) and an `Action` (put your draw calls in here, leaving the surface as the default `null`). [commit](https://github.com/TASVideos/BizHawk/commit/7749d02382d1c9e682cbd28ff3dd3240e5b91227)
+* Deprecated `IGuiApi.DrawNew`, `IGuiApi.DrawFinish`, and `IGuiApi.HasGUISurface`. [commit](https://github.com/TASVideos/BizHawk/commit/7749d02382d1c9e682cbd28ff3dd3240e5b91227)
 
 2.5.1 to 2.5.2:
 * (no changes)
