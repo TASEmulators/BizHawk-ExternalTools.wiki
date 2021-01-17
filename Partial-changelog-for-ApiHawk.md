@@ -6,7 +6,8 @@
 * Allow ext. tools to have a single prop `ApiContainer? _apiContainer` which is set by EmuHawk, so multiple `[RequiredApi]` props can be replaced with one. [commit](https://github.com/TASVideos/BizHawk/commit/d4349aefd4b4f1dc8522ad08deb30e58ed360889)
 * Change `Type IToolApi.GetTool()` to `IToolForm IToolApi.GetTool()` (it now returns the tool instance as expected, instead of the type). [commit](https://github.com/TASVideos/BizHawk/commit/a5fd5f5d78b6afb9b19545c73e49955395518ce2)
 * Add get-only prop `IMemoryApi.MainMemoryName` of type `string`. As the main memory domain isn't always the first one, using this prop will guarantee using the correct domain (this brings feature-parity with Lua as the `mainmemory` lib has always done this). [commit](https://github.com/TASVideos/BizHawk/commit/90c0214d5ea09108d79f39b5f42fd6f2f1a69479)
-* PLANNED FUTURE CHANGE: `ClientApi` (the static one) will be removed in the next major release (2.6). Make sure you're using an *instance* of `IEmuClientApi`!
+* Removed `ClientApi` (the static one). Make sure you're using an *instance* of `IEmuClientApi`! [commit](https://github.com/TASVideos/BizHawk/commit/db7150642a0385e5a97cc891fb85c2380b4f9ca5)
+* Removed `[BizHawkExternalTool]` and `[BizHawkExternalToolUsage]` (previously deprecated in favour of `[ExternalTool]` and `[ExternalToolApplicability.*]`). [commit](https://github.com/TASVideos/BizHawk/commit/b8a072012146078f7af247152a3be1e3913e6ffb)
 
 2.5.1 to 2.5.2:
 * (no changes)
