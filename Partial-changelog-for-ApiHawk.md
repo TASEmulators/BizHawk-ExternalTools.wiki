@@ -1,5 +1,8 @@
-2.6 to 2.6.1 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+2.6.1 to 2.6.2 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
 * nothing yet
+
+2.6 to 2.6.1:
+* (no changes)
 
 2.5.2 to 2.6:
 * meta: The .NET 5 SDK is now required for working with BizHawk. The VS installer will automatically include this with VS2019 updates.
