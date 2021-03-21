@@ -1,5 +1,7 @@
 2.6.1 to 2.6.2 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
-* nothing yet
+* Remove methods `IEmuClientApi.GetInput` and `IEmuClientApi.SetInput`. If you were using these, you may find a lot of missing types when updating. `IInputApi` (host) and `IJoypadApi` (virtual), which were the preferred choice, are now the only public APIs for input. [commit](https://github.com/TASVideos/BizHawk/commit/c11d410fb7a7f2534d6e2ff8398d30dba0e93ff2)
+* Changed encoding used by `SocketServer` from ASCII to UTF-8. [commit](https://github.com/TASVideos/BizHawk/commit/45488f2667496b38a6c69086eab7c44776f8d2f3)
+* Added params to `SocketServer.SendString` and `SocketServer.ReceiveMessage` for overriding the default encoding. [commit](https://github.com/TASVideos/BizHawk/commit/45488f2667496b38a6c69086eab7c44776f8d2f3)
 
 2.6 to 2.6.1:
 * (no changes)
