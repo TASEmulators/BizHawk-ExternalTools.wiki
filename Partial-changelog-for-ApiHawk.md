@@ -2,6 +2,9 @@
 * Remove methods `IEmuClientApi.GetInput` and `IEmuClientApi.SetInput`. If you were using these, you may find a lot of missing types when updating. `IInputApi` (host) and `IJoypadApi` (virtual), which were the preferred choice, are now the only public APIs for input. [commit](https://github.com/TASVideos/BizHawk/commit/c11d410fb7a7f2534d6e2ff8398d30dba0e93ff2)
 * Changed encoding used by `SocketServer` from ASCII to UTF-8. [commit](https://github.com/TASVideos/BizHawk/commit/45488f2667496b38a6c69086eab7c44776f8d2f3)
 * Added params to `SocketServer.SendString` and `SocketServer.ReceiveMessage` for overriding the default encoding. [commit](https://github.com/TASVideos/BizHawk/commit/45488f2667496b38a6c69086eab7c44776f8d2f3)
+* Refactored some `abstract` properties in `IToolForm` (superinterface of `IExternalToolForm`). [commit](https://github.com/TASVideos/BizHawk/commit/838f571e0b9e4ca546663cdb41d9a4b3a4a3edd4)
+	* This is to make the semantics of "hidden"/"background" tools clearer. If you plan making your tool run in the background, look to the sole example of RAM Watch (in the linked commit).
+	* If your tool has `EmuHawk.ToolFormBase` as a supertype, no change is required.
 
 2.6 to 2.6.1:
 * (no changes)
