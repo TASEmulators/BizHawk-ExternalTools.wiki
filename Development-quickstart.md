@@ -58,18 +58,18 @@ If you intend to use Git, turn `MyTool` into a repo now. Add `/src/bin` and `/sr
 
 # Compilation workflow
 
-You can now open `MyTool.csproj` in your IDE and let it build up various caches.
-> Note for Rider users: At time of writing, the latest version of Rider generates ".NET Native" run configurations when importing projects. These only work if the project targets .NET Core, but ext. tools do not. Remove the configuration(s) and create a "Native Executable" configuration that calls a shell script like the one below.
+You can now open `MyTool.csproj` in your IDE and let it build up various caches. Though there are no source files in your project, you should be able to build an empty assembly.
 
-There are no source files in your project, but you can build and run now if you want.
-
-On Linux, you can use this simple shell script that does both steps (write this to `MyTool/build_and_run.sh`):
+On Linux, you can use this simple shell script that does both steps (write this to `MyTool/build_and_run.sh` and `chmod +x`):
 ```sh
 #!/bin/sh
-cd "$(dirname "$0")/src" && dotnet build && ../BizHawk/EmuHawkMono.sh --mono-no-redirect --open-ext-tool-dll=MyTool
+set -e
+cd "$(dirname "$0")/src"
+dotnet build
+../BizHawk/EmuHawkMono.sh --mono-no-redirect --open-ext-tool-dll=MyTool
 ```
 
-On Windows, build with your IDE or with `dotnet build` on the command-line. Then, run with `.\EmuHawk.exe --open-ext-tool-dll=MyTool`. TODO that's for batch, IIRC pwsh is the same --yoshi
+On Windows, build with your IDE or with `dotnet build` on the command-line. Then, run with `.\EmuHawk.exe --open-ext-tool-dll=MyTool`.
 
 # asdfasdf
 
