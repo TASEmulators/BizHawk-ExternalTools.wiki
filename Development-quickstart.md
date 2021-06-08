@@ -13,6 +13,8 @@ The rest of this guide is aimed at 2.6.2. You may be able to follow along while 
 Jump to:
 * [Setup](#setup)
 * [Compilation workflow](#compilation-workflow)
+* [Entry point](#entry-point)
+* [Using the APIs](#using-the-apis)
 
 (Looking for the changelogs? They've moved [here](Partial-changelog-for-ApiHawk).)
 
