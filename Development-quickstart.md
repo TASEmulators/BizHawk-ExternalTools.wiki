@@ -71,6 +71,8 @@ dotnet build
 
 On Windows, build with your IDE or with `dotnet build` on the command-line. Then, run with `.\EmuHawk.exe --open-ext-tool-dll=MyTool`.
 
+> Note: If you build and run now, EmuHawk should open, and an extra window will **not** appear. After the next step, doing the same should open EmuHawk **and** an extra window.
+
 # asdfasdf
 
 ```csharp
