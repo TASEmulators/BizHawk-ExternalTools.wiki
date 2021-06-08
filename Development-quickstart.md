@@ -240,8 +240,8 @@ public override void Restart()
 }
 ```
 
-> In case you missed it: `[RequiredApi]`/`[OptionalApi]` properties don't get an object assigned to them until **after the constructor** has finished.
-> The same is true of `ApiContainer` properties.
+> In case you missed it: `[RequiredApi]`/`[OptionalApi]` properties don't get an object assigned to them until **after the constructor** has finished. The same is true of `ApiContainer` properties.
+> Uncaught `NullReferenceException`s in the ctor are probably because you overlooked this.
 > If you need to make API calls to initialise your UI, simply do that in `Restart`.
 
 # asdfasdf
