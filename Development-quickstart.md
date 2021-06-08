@@ -220,7 +220,8 @@ If you instead use the `[RequiredApi]` attribute, EmuHawk will refuse to load yo
 [RequiredApi]
 public IGameInfoApi? _maybeGameInfoAPI { get; set; }
 
-private IGameInfoApi GameInfoAPI => _maybeGameInfoAPI!; // you could also inline this and use the `!` operator at every callsite, just remember that a null value means the constructor hasn't finished (these props are set after the ctor) or something has gone wrong
+private IGameInfoApi GameInfoAPI => _maybeGameInfoAPI!;
+// you could also inline this, using the `!` operator everywhere, just remember that a null value means the constructor hasn't finished (these props are set after the ctor) or something has gone wrong
 
 public override void Restart()
 {
