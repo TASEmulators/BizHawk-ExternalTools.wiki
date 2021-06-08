@@ -73,6 +73,174 @@ On Windows, build with your IDE or with `dotnet build` on the command-line. Then
 
 > Note: If you build and run now, EmuHawk should open, and an extra window will **not** appear. After the next step, doing the same should open EmuHawk **and** an extra window.
 
+# Entry point
+
+The way EmuHawk finds ext. tools is by going through each assembly (`.dll` file) in the `ExternalTools` dir, and looking for classes which **inherit the interface `IExternalToolForm`** and have the **`[ExternalTool]`** attribute.
+```csharp
+using BizHawk.Client.Common;
+
+namespace Net.MyStuff.MyTool
+{
+	[ExternalTool("MyTool")] // this appears in the Tools > External Tools submenu in EmuHawk
+	public sealed class MyToolForm : IExternalToolForm
+	{
+		// ...
+	}
+}
+```
+That's technically the only requirement, but because it's inconvenient to reimplement things, there are helpers for you to use.
+First of all, you can create a window with WinForms, the UI framework used in EmuHawk, and it will be recognised.
+```csharp
+using System.Windows.Forms;
+
+using BizHawk.Client.Common;
+
+namespace Net.MyStuff.MyTool
+{
+	[ExternalTool("MyTool")]
+	public sealed class MyToolForm : Form, IExternalToolForm
+	{
+		// ...
+	}
+}
+```
+If you've copied this into your IDE you'll have noticed that this is still missing implementations for `IExternalToolForm`.
+We have a class `ToolFormBase` which provides default implementations, and does a few other things:
+```csharp
+using BizHawk.Client.Common;
+using BizHawk.Client.EmuHawk;
+
+namespace Net.MyStuff.MyTool
+{
+	[ExternalTool("MyTool")]
+	public sealed class MyToolForm : ToolFormBase, IExternalToolForm
+	{
+		protected override string WindowTitleStatic => "MyToolForm"; // required when superclass is ToolFormBase
+
+		// ...
+	}
+}
+```
+`ToolFormBase` inherits `Form` so it still participates in WinForms.
+
+> The rest of this guide assumes that your tool inherits just `ToolFormBase` and `IExternalToolForm`, as in the above example. You are free to add interfaces as necessary, but if you change superclass, members of `ToolFormBase` will obviously not be usable. The most common problem will be a missing "update" method. You can reimplement these, or put the code in `UpdateValues`, see the [source for `ToolFormBase.UpdateValues`](https://github.com/TASVideos/BizHawk/blob/c5e6aadb0e4cf697385d29c2a481a3ae0017145e/src/BizHawk.Client.EmuHawk/tools/ToolFormBase.cs#L35-L55).
+
+Whichever superclass you pick, WinForms UI elements can be created programmatically:
+```csharp
+using System.Drawing;
+using System.Windows.Forms;
+
+using BizHawk.Client.Common;
+using BizHawk.Client.EmuHawk;
+
+namespace Net.MyStuff.MyTool
+{
+	[ExternalTool("MyTool")]
+	public sealed class MyToolForm : ToolFormBase, IExternalToolForm
+	{
+		protected override string WindowTitleStatic => "MyToolForm";
+
+		public MyToolForm()
+		{
+			ClientSize = new Size(480, 320);
+			SuspendLayout();
+			Controls.Add(new Label { AutoSize = true, Text = "Hello, world!" });
+			ResumeLayout();
+		}
+	}
+}
+```
+...or using a WYSIWYG editor in VS or Rider:
+```
+using System.Windows.Forms;
+
+using BizHawk.Client.Common;
+using BizHawk.Client.EmuHawk;
+
+namespace Net.MyStuff.MyTool
+{
+	[ExternalTool("MyTool")]
+	public sealed partial class MyToolForm : ToolFormBase, IExternalToolForm
+	{
+		protected override string WindowTitleStatic => "MyToolForm";
+
+		public MyToolForm()
+		{
+			InitializeComponent(); // defined in MyToolForm.Designer.cs, an auto-generated file made by the WinForms Designer
+		}
+	}
+}
+```
+
+And note that either way, `Control`s must be assigned to fields if you want to read from / write to them. This includes in `Restart()` (read on).
+You may find the `Control`s in the `BizHawk.WinForms.Controls` assembly useful when designing your UI, especially when trying to create "responsive" layouts programmatically.
+No further help with WinForms will be given in this guide.
+
+If you have experience with the Lua API, you may be wondering where the main `frameadvance` loop is. Initialisation code, anything that would be before the main loop in Lua, goes in either the constructor or `Restart`, and code which should run once per frame goes in `UpdateAfter`:
+```csharp
+public MyToolForm() // this is the constructor for the MyToolForm class
+{
+	// executed once ever
+}
+
+public override void Restart()
+{
+	// executed once after the constructor, and again every time a rom is loaded or reloaded
+}
+
+protected override void UpdateAfter()
+{
+	// executed after every frame (except while turboing, use FastUpdateAfter for that)
+}
+```
+
+The paradigm shifts from Lua (apart from the language differences) are knowing where to put initialisation code (can't use APIs from the constructor, read on) and, assuming you're porting `gui.*` to WinForms, reworking UI to be event-based.
+
+> As of 2.5.2, the full execution order when loading an ext. tool is: `Activator.CreateInstance` / default constructor, `Form.Owner` prop setter, `ApiInjector.UpdateApis` (`[RequiredService]`/`[OptionalService]` props), `ServiceInjector.UpdateServices` (`[RequiredApi]`/`[OptionalApi]` props), setters of props inherited from `ToolFormBase`, `IToolFormAutoConfig` stuff, `[ConfigPersist]` stuff, `Form.Restart`, `Form.Show`
+> TODO double-check this in 2.6.2
+
+# Using the APIs
+
+There are over a dozen APIs available, mostly the same as in Lua. In .NET, these are represented as interfaces.
+EmuHawk will try to pass your tool an object which inherits the API interface when you apply the `[OptionalApi]` attribute to a mutable property:
+```csharp
+[OptionalApi]
+public IGameInfoApi? _maybeGameInfoAPI { get; set; }
+
+public override void Restart()
+{
+	lblLoadedGame.Text = _maybeGameInfoAPI?.GetRomName() ?? "(no game info available)";
+	// where lblLoadedGame is a field of type Label, initialised in the constructor
+}
+```
+If you instead use the `[RequiredApi]` attribute, EmuHawk will refuse to load your tool if it fails to fulfil the API. That only happens when something goes wrong, so it's easier to just assume everything is working:
+```csharp
+[RequiredApi]
+public IGameInfoApi? _maybeGameInfoAPI { get; set; }
+
+private IGameInfoApi GameInfoAPI => _maybeGameInfoAPI!; // you could also inline this and use the `!` operator at every callsite, just remember that a null value means the constructor hasn't finished (these props are set after the ctor) or something has gone wrong
+
+public override void Restart()
+{
+	lblLoadedGame.Text = GameInfoAPI.GetRomName();
+}
+```
+And doing this for every API you want to use would be annoying, so to save you the trouble there's an `ApiContainer` which holds all of them:
+```csharp
+public ApiContainer? _maybeAPIContainer { get; set; }
+
+private ApiContainer APIs => _maybeAPIContainer!;
+
+public override void Restart()
+{
+	lblLoadedGame.Text = APIs.GameInfo.GetRomName();
+}
+```
+
+> In case you missed it: `[RequiredApi]`/`[OptionalApi]` properties don't get an object assigned to them until **after the constructor** has finished.
+> The same is true of `ApiContainer` properties.
+> If you need to make API calls to initialise your UI, simply do that in `Restart`.
+
 # asdfasdf
 
 ```csharp
@@ -140,5 +308,3 @@ namespace Net.MyStuff.MyTool
 	}
 }
 ```
-
-As of 2.5.2, the execution order when loading an ext. tool is: `Activator.CreateInstance` / default constructor, `Form.Owner` prop setter, `ApiInjector.UpdateApis` (`[RequiredService]`/`[OptionalService]` props), `ServiceInjector.UpdateServices` (`[RequiredApi]`/`[OptionalApi]` props), setters of props inherited from `ToolFormBase`, `IToolFormAutoConfig` stuff, `[ConfigPersist]` stuff, `Form.Restart`, `Form.Show`
