@@ -71,7 +71,7 @@ dotnet build
 ../BizHawk/EmuHawkMono.sh --mono-no-redirect --open-ext-tool-dll=MyTool
 ```
 
-On Windows, build with your IDE or with `dotnet build` on the command-line. Then, run with `.\EmuHawk.exe --open-ext-tool-dll=MyTool`.
+On Windows, build with your IDE, or from the command-line with `dotnet build` (in `MyTool\src`). Then, run with `.\EmuHawk.exe --open-ext-tool-dll=MyTool` (in `MyTool\BizHawk`).
 
 > Note: If you build and run now, EmuHawk should open, and an extra window will **not** appear. After the next step, doing the same should open EmuHawk **and** an extra window.
 
