@@ -23,6 +23,9 @@ First, you need a new folder with a *project* file in it. Let's call the tool `M
 ```
 MyTool
 ├─ BizHawk
+│   ├─ dll
+│   │   ├─ BizHawk.Common.dll
+│   │   └─ ... (other stuff)
 │   ├─ EmuHawk.exe
 │   └─ ... (other stuff)
 └─ src
