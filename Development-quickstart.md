@@ -75,7 +75,7 @@ On Windows, build with your IDE or with `dotnet build` on the command-line. Then
 
 # Entry point
 
-The way EmuHawk finds ext. tools is by going through each assembly (`.dll` file) in the `ExternalTools` dir, and looking for classes which **inherit the interface `IExternalToolForm`** and have the **`[ExternalTool]`** attribute.
+The way EmuHawk finds ext. tools is by going through each assembly (`.dll` file) in the `ExternalTools` dir, and looking for classes which **inherit the interface `IExternalToolForm` and have the `[ExternalTool]` attribute**.
 ```csharp
 using BizHawk.Client.Common;
 
