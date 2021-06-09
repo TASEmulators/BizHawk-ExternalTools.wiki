@@ -15,6 +15,8 @@ Jump to:
 * [Compilation workflow](#compilation-workflow)
 * [Entry point](#entry-point)
 * [Using the APIs](#using-the-apis)
+* [Working example](#working-example)
+* [Hacks](#hacks)
 
 (Looking for the changelogs? They've moved [here](Partial-changelog-for-ApiHawk).)
 
@@ -338,4 +340,7 @@ protected override void UpdateAfter()
 }
 ```
 
-TODO reflection
+And finally, if there's some EmuHawk functionality that you can't find in any of the `ToolFormBase` props, you can try accessing their `private` methods by reflection. That's out of the scope of this guide, but it would look something like this:
+```csharp
+typeof(MainForm).GetMethod("TakeScreenshotClientToClipboard")!.Invoke(MainForm, new object?[0]);
+```
