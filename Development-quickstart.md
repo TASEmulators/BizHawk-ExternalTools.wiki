@@ -117,7 +117,7 @@ namespace Net.MyStuff.MyTool
 	[ExternalTool("MyTool")]
 	public sealed class MyToolForm : ToolFormBase, IExternalToolForm
 	{
-		protected override string WindowTitleStatic => "MyToolForm"; // required when superclass is ToolFormBase
+		protected override string WindowTitleStatic => "MyTool"; // required when superclass is ToolFormBase
 
 		// ...
 	}
@@ -140,7 +140,7 @@ namespace Net.MyStuff.MyTool
 	[ExternalTool("MyTool")]
 	public sealed class MyToolForm : ToolFormBase, IExternalToolForm
 	{
-		protected override string WindowTitleStatic => "MyToolForm";
+		protected override string WindowTitleStatic => "MyTool";
 
 		public MyToolForm()
 		{
@@ -164,7 +164,7 @@ namespace Net.MyStuff.MyTool
 	[ExternalTool("MyTool")]
 	public sealed partial class MyToolForm : ToolFormBase, IExternalToolForm
 	{
-		protected override string WindowTitleStatic => "MyToolForm";
+		protected override string WindowTitleStatic => "MyTool";
 
 		public MyToolForm()
 		{
@@ -246,70 +246,96 @@ public override void Restart()
 > Uncaught `NullReferenceException`s in the ctor are probably because you overlooked this.
 > If you need to make API calls to initialise your UI, simply do that in `Restart`.
 
-# asdfasdf
+# Working example
+
+The purpose of this tool is to automatically create savestates at the start of each level while playing *Super Mario Bros.* (SMB1).
 
 ```csharp
-using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
-using BizHawk.WinForms.Controls;
+using BizHawk.Client.EmuHawk;
 
-namespace Net.MyStuff.MyTool
+namespace Net.MyStuff.SMBAutosaveTool
 {
-	[ExternalTool("MyTool")]
-	public sealed class MyToolForm : Form, IExternalToolForm
+	[ExternalTool("SMB Autosave")]
+	[ExternalToolApplicability.RomWhitelist(
+		CoreSystem.NES,
+		"EA343F4E445A9050D4B4FBAC2C77D0693B1D0922", // U
+		"AB30029EFEC6CCFC5D65DFDA7FBC6E6489A80805")] // E
+	public sealed class SMBAutosaveToolForm : ToolFormBase, IExternalToolForm
 	{
-		[RequiredApi]
-		public ICommApi? _maybeCommAPI { get; set; }
+		public ApiContainer? _maybeAPIContainer { get; set; }
 
-		[RequiredApi]
-		public IEmuClientApi? _maybeClientAPI { get; set; }
+		private readonly Label _lblLevel;
 
-		[RequiredApi]
-		public IEmulationApi? _maybeEmuAPI { get; set; }
+		private string _prevLevel = "1-1";
 
-		[RequiredApi]
-		public IGameInfoApi? _maybeGameInfoAPI { get; set; }
+		private int? _prevSlot = null;
 
-		[RequiredApi]
-		public IGuiApi? _maybeGuiAPI { get; set; }
+		private ApiContainer APIs => _maybeAPIContainer!;
 
-		[RequiredApi]
-		public IMemoryApi? _maybeMemAPI { get; set; }
+		protected override string WindowTitleStatic => "SMB Autosave";
 
-		private ApiContainer? _apis;
-
-		private ApiContainer APIs => _apis ??= new ApiContainer(new Dictionary<Type, IExternalApi>
+		public SMBAutosaveToolForm()
 		{
-			[typeof(ICommApi)] = _maybeCommAPI ?? throw new NullReferenceException(),
-			[typeof(IEmuClientApi)] = _maybeClientAPI ?? throw new NullReferenceException(),
-			[typeof(IEmulationApi)] = _maybeEmuAPI ?? throw new NullReferenceException(),
-			[typeof(IGameInfoApi)] = _maybeGameInfoAPI ?? throw new NullReferenceException(),
-			[typeof(IGuiApi)] = _maybeGuiAPI ?? throw new NullReferenceException(),
-			[typeof(IMemoryApi)] = _maybeMemAPI ?? throw new NullReferenceException()
-		});
-
-		public MyToolForm()
-		{
-			ClientSize = new Size(640, 480);
-			Text = "Hello, world!";
+			ClientSize = new Size(480, 320);
 			SuspendLayout();
-			Controls.Add(new LabelEx { Text = "loaded" });
+			Controls.Add(_lblLevel = new Label { AutoSize = true });
 			ResumeLayout();
 		}
 
-		public bool AskSaveChanges() => true;
-
-		public void Restart() {}
-
-		public void UpdateValues(ToolFormUpdateType type)
+		private string ReadLevel()
 		{
-			if (type != ToolFormUpdateType.PreFrame && type != ToolFormUpdateType.FastPreFrame) return;
-			//TODO do stuff
+			var bytes = APIs.Memory.ReadByteRange(0x075C, 9);
+			if (bytes[8] == 0 || bytes[8] == 0xFF) return _prevLevel; // in the main menu
+			return $"{bytes[3] + 1}-{bytes[0] + 1}";
+		}
+
+		public override void Restart()
+		{
+			_prevLevel = "1-1"; // ReadLevel returns this when in the main menu, need to reset it
+			_lblLevel.Text = $"You are in World {ReadLevel()}";
+			APIs.EmuClient.StateLoaded += (_, _) => _prevLevel = ReadLevel(); // without this, loading a state would cause UpdateAfter to save a state because the level would be different
+		}
+
+		protected override void UpdateAfter()
+		{
+			var level = ReadLevel();
+			if (level == _prevLevel) return; // no change, short-circuit
+			// else the player has just gone to the next level
+			var nextSlot = ((_prevSlot ?? 0) + 1) % 10;
+			APIs.SaveState.SaveSlot(nextSlot);
+			_lblLevel.Text = $"You are in World {level}, load slot {nextSlot} to restart";
+			if (_prevSlot != null) _lblLevel.Text += $" or {_prevSlot} to go back to {_prevLevel}";
+			_prevSlot = nextSlot;
+			_prevLevel = level;
 		}
 	}
 }
 ```
+
+If you build and run that as-is, you might notice that it doesn't change which slot is selected for quick-loading (as shown in the status bar). That's (currently) not exposed in any of the APIs, which means you'll need to resort to hacks.
+
+# Hacks
+
+If your tool form inherits `FormBase` or `ToolFormBase`, it has a `Config` property which holds the global config. Using that, you can read the value of every config option, and even write some of them.
+For example, writing `Config.SaveSlot` will let the autosave tool change which slot the quick-load hotkey uses. But it won't update the status bar, which brings us to...
+
+If your tool form inherits `ToolFormBase`, it has a `MainForm` property that you can use to do some miscellaneous things with EmuHawk. One of these is the `IMainFormForTools.SetMainformMovieInfo` method, which *will* update the status bar, but we can do better. This is where the hacks really begin. By *casting* `MainForm` (the property) to `MainForm` (the type), more methods are accessible. The one we want is `UpdateStatusSlots`, which is called by `SetMainformMovieInfo` to update just the save slot display.
+
+With these two hacks, the SMB autosave is fully-functional.
+```csharp
+protected override void UpdateAfter()
+{
+	// ...
+	APIs.SaveState.SaveSlot(nextSlot);
+	Config!.SaveSlot = nextSlot;
+	((MainForm) MainForm).UpdateStatusSlots();
+	_lblLevel.Text = $"You are in World {level}, load slot {nextSlot} to restart";
+	// ...
+}
+```
+
+TODO reflection
