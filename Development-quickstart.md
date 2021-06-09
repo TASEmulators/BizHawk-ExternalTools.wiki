@@ -211,7 +211,7 @@ public IGameInfoApi? _maybeGameInfoAPI { get; set; }
 
 public override void Restart()
 {
-	lblLoadedGame.Text = _maybeGameInfoAPI?.GetRomName() ?? "(no game info available)";
+	lblLoadedGame.Text = _maybeGameInfoAPI?.GetRomName() ?? "(no game info available)"; // use your IDE to explore the APIs, or check BizHawk's source
 	// where lblLoadedGame is a field of type Label, initialised in the constructor
 }
 ```
