@@ -1,4 +1,4 @@
-2.6.1 to 2.6.2 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+2.6.2 to 2.6.3 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
 * (none yet)
 
 2.6.1 to 2.6.2:
