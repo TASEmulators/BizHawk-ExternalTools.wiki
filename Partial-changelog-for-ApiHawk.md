@@ -1,5 +1,6 @@
 2.6.2 to 2.6.3 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
-* (none yet)
+* Add `ICommApi.MMF.ReadBytesFromFile`. [commit](https://github.com/TASVideos/BizHawk/commit/e79d33bcfdd9dac596dce0d60bf7c8621d92ce62)
+* Allow using most of `ICommApi.MMF` w/o passing `--mmf` on the command-line. [commit](https://github.com/TASVideos/BizHawk/commit/457ff87481d7551043d48908a46703df9f84931f)
 
 2.6.1 to 2.6.2:
 * Remove methods `IEmuClientApi.GetInput` and `IEmuClientApi.SetInput`. If you were using these, you may find a lot of missing types when updating. `IInputApi` (host) and `IJoypadApi` (virtual), which were the preferred choice, are now the only public APIs for input. [commit](https://github.com/TASVideos/BizHawk/commit/c11d410fb7a7f2534d6e2ff8398d30dba0e93ff2)
