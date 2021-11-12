@@ -1,5 +1,6 @@
 2.6.3 to 2.6.4 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
 * Add `IEmuClientApi.GetApproxFramerate`. [commit](https://github.com/TASEmulators/BizHawk/commit/98ee0d446f046fc2361ea20c7041310acec2d353)
+* Encode screenshots as JPEG if file extension is `".jpg"`. [commit](https://github.com/TASEmulators/BizHawk/commit/1e65515f63a2e284ce0d81519565a41b1f496e8b)
 
 2.6.2 to 2.6.3:
 * Add `ICommApi.MMF.ReadBytesFromFile`. [commit](https://github.com/TASVideos/BizHawk/commit/e79d33bcfdd9dac596dce0d60bf7c8621d92ce62)
