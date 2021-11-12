@@ -2,6 +2,8 @@
 * Add `IEmuClientApi.GetApproxFramerate`. [commit](https://github.com/TASEmulators/BizHawk/commit/98ee0d446f046fc2361ea20c7041310acec2d353)
 * Encode screenshots as JPEG if file extension is `".jpg"`. [commit](https://github.com/TASEmulators/BizHawk/commit/1e65515f63a2e284ce0d81519565a41b1f496e8b)
 * Add `VSystemID.Raw` class (to complement the `CoreNames` class). You can use it when applying `[ExternalToolApplicability.*]` to your tool, or when calling `IEmulationApi.GetSystemId`. [commit](https://github.com/TASEmulators/BizHawk/commit/4a4d8fe7518475a19d49e27932df78a1068e5bec)
+* Replace `Dictionary`/`IDictionary` with `IReadOnlyDictionary` in these methods' signatures: `IGameInfo.GetOptions`, `IJoypadApi.Get`, `IJoypadApi.GetImmediate`, `IJoypadApi.GetWithMovie`, `IJoypadApi.Set`, `IJoypadApi.SetAnalog`, and `IMovieApi.GetInput`. [commit](https://github.com/TASEmulators/BizHawk/commit/fcd7a474357b69e15f7d729d54d80a6b97ce7d22)
+* Merged various `IGameInfoApi` methods into a single `IGameInfo? GetGameInfo()` which then has the same properties exposed. [commit](https://github.com/TASEmulators/BizHawk/commit/73af92b57939d09fd83fee466a6c8f7c2d5973ea)
 
 2.6.2 to 2.6.3:
 * Add `ICommApi.MMF.ReadBytesFromFile`. [commit](https://github.com/TASVideos/BizHawk/commit/e79d33bcfdd9dac596dce0d60bf7c8621d92ce62)
