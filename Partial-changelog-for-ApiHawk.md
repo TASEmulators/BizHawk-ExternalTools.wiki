@@ -1,4 +1,7 @@
-2.6.2 to 2.6.3 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+2.6.3 to 2.6.4 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+* none yet
+
+2.6.2 to 2.6.3:
 * Add `ICommApi.MMF.ReadBytesFromFile`. [commit](https://github.com/TASVideos/BizHawk/commit/e79d33bcfdd9dac596dce0d60bf7c8621d92ce62)
 * Allow using most of `ICommApi.MMF` w/o passing `--mmf` on the command-line. [commit](https://github.com/TASVideos/BizHawk/commit/457ff87481d7551043d48908a46703df9f84931f)
 
