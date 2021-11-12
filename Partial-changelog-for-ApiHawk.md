@@ -1,5 +1,5 @@
 2.6.3 to 2.6.4 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
-* none yet
+* Add `IEmuClientApi.GetApproxFramerate`. [commit](https://github.com/TASEmulators/BizHawk/commit/98ee0d446f046fc2361ea20c7041310acec2d353)
 
 2.6.2 to 2.6.3:
 * Add `ICommApi.MMF.ReadBytesFromFile`. [commit](https://github.com/TASVideos/BizHawk/commit/e79d33bcfdd9dac596dce0d60bf7c8621d92ce62)
