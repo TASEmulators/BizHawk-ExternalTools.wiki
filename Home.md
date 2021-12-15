@@ -1,4 +1,4 @@
-This wiki was created to showcase community-made '*external tools*' for EmuHawk (the [BizHawk](https://github.com/TASVideos/BizHawk) project's multi-system emulator). Join this Discord server to chat with other external tool and Lua script developers:
+This wiki was created to showcase community-made '*external tools*' for EmuHawk (the [BizHawk](https://github.com/TASVideos/BizHawk) project's multi-system emulator). Join this Discord server to chat with other external tool developers:
 
 [![Discord | The ApiHawk Server](https://img.shields.io/badge/Discord-The_ApiHawk_Server-%237289DA.svg?logo=discord)](https://discord.gg/UPhN4um3px)
 
