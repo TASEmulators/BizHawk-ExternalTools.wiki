@@ -1,5 +1,6 @@
 2.7 to 2.8 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
 * Use `int?` in `IJoypadApi.SetAnalog` overloads (instead of `object`) to match `Set` overloads. [commit](https://github.com/TASEmulators/BizHawk/commit/e621b878b832c636344b706b8985cc413756e78d)
+* Add optional `duration` param to `IGuiApi.AddMessage` (overrides config for a single call). [commit](https://github.com/TASEmulators/BizHawk/commit/267f48eebde6da92846f8e8805efde0a2e27b639)
 
 2.6.3 to 2.7:
 * Add `IEmuClientApi.GetApproxFramerate`. [commit](https://github.com/TASEmulators/BizHawk/commit/98ee0d446f046fc2361ea20c7041310acec2d353)
