@@ -1,5 +1,5 @@
 Looking to make your own external tool? All you need is a bit of C# experience and the following:
-- .NET Core SDK 5.0
+- .NET Core SDK 6.0
 	- on Linux: usually `dotnet-sdk-6.0`, full instructions on [MSDN](https://docs.microsoft.com/en-gb/dotnet/core/install/linux)
 	- on Windows: comes with VS2022, or can be [downloaded separately](https://dotnet.microsoft.com/download/dotnet/6.0), full instructions on [MSDN](https://docs.microsoft.com/en-gb/dotnet/core/install/windows#download-and-manually-install)
 - A C#/.NET IDE
