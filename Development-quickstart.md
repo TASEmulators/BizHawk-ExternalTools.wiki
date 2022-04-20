@@ -1,22 +1,24 @@
 Looking to make your own external tool? All you need is a bit of C# experience and the following:
-* .NET Core SDK 5.0
-	* on Linux: usually `dotnet-sdk-5.0`, full instructions on [MSDN](https://docs.microsoft.com/en-gb/dotnet/core/install/linux)
-	* on Windows: comes with VS2019, or can be [downloaded separately](https://dotnet.microsoft.com/download/dotnet/5.0), full instructions on [MSDN](https://docs.microsoft.com/en-gb/dotnet/core/install/windows#download-and-manually-install)
-* A C#/.NET IDE
-	* On Windows, Microsoft's [Visual Studio 2019](https://visualstudio.microsoft.com/vs) is recommended for working with BizHawk. The Community edition is free for anyone with a Microsoft account.
-	* On any platform, [JetBrains Rider](https://jetbrains.com/rider) (requires license / product key) or [VS Code](https://code.visualstudio.com) may also be used.
-	* You can theoretically use any IDE or text editor, vi for example, and build using the dotnet CLI. This is a bad idea for beginners.
-* BizHawk
-	* Building from source is optional, you only need the pre-built assemblies. 2.6.2 can be downloaded [here](https://github.com/TASVideos/BizHawk/releases/tag/2.6.2).
+- .NET Core SDK 5.0
+	- on Linux: usually `dotnet-sdk-6.0`, full instructions on [MSDN](https://docs.microsoft.com/en-gb/dotnet/core/install/linux)
+	- on Windows: comes with VS2022, or can be [downloaded separately](https://dotnet.microsoft.com/download/dotnet/6.0), full instructions on [MSDN](https://docs.microsoft.com/en-gb/dotnet/core/install/windows#download-and-manually-install)
+- A C#/.NET IDE
+	- On Windows, Microsoft's [Visual Studio 2022](https://visualstudio.microsoft.com/vs) is recommended for working with BizHawk. The Community edition is free for anyone with a Microsoft account.
+	- On any platform, [JetBrains Rider](https://jetbrains.com/rider) (requires license / product key) or [VS Code](https://code.visualstudio.com) may also be used.
+	- You can theoretically use any IDE or text editor, vi for example, and build using the dotnet CLI. This is a bad idea for beginners.
+- BizHawk
+	- Building from source is optional, you only need the pre-built assemblies. 2.6.2 can be downloaded [here](https://github.com/TASVideos/BizHawk/releases/tag/2.6.2).
 
 The rest of this guide is aimed at 2.6.2. You may be able to follow along while referencing an older version, but this is not recommended.
+> Note: I haven't had time to double-check this guide against 2.8, but it should be identical modulo [a few changes to method signatures](https://github.com/TASEmulators/BizHawk-ExternalTools/wiki/Partial-changelog-for-ApiHawk). —Yoshi
+
 Jump to:
-* [Setup](#setup)
-* [Compilation workflow](#compilation-workflow)
-* [Entry point](#entry-point)
-* [Using the APIs](#using-the-apis)
-* [Working example](#working-example)
-* [Hacks](#hacks)
+- [Setup](#setup)
+- [Compilation workflow](#compilation-workflow)
+- [Entry point](#entry-point)
+- [Using the APIs](#using-the-apis)
+- [Working example](#working-example)
+- [Hacks](#hacks)
 
 (Looking for the changelogs? They've moved [here](Partial-changelog-for-ApiHawk).)
 
