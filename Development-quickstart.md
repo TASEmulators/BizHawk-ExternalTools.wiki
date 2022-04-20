@@ -157,7 +157,7 @@ namespace Net.MyStuff.MyTool
 }
 ```
 ...or using a WYSIWYG editor in VS or Rider:
-```
+```csharp
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
