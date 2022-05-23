@@ -2,6 +2,8 @@
 - Change return type of `IEmulationApi.GetRegisters` and `IMovieApi.GetHeader` from `Dictionary` to `IReadOnlyDictionary`, and change return type of `IMovie.GetComments` and `IMovie.GetSubtitles` from `List` to `IReadOnlyList`. [commit](https://github.com/TASEmulators/BizHawk/commit/5f3199acf3d44c090000841f391b19c07cb77ac9)
 - Remove useless yield methods from `IEmulationApi`. [commit](https://github.com/TASEmulators/BizHawk/commit/64505fd23ea7834dc4ae1424bac0c48b9dcd7623)
 - Merge `IGameInfoApi` into `IEmulationApi`. `IGameInfoApi` will remain with a deprecation warning for a while. [commit](https://github.com/TASEmulators/BizHawk/commit/b82ac3e2def8288fd4b7f392401bd19139a3c97e)
+- Deprecate constructors for `ExternalToolApplicability.*` attributes which take a `CoreSystem` enum in favour of new overloads which take a `string`. [commit](https://github.com/TASEmulators/BizHawk/commit/9bdf043f36e1e28d90c0039e1301cee88dd53850)
+	- You should use the constants in `VSystemID.Raw`, like in the HelloWorld sample (see linked commit), rather than string literals.
 
 2.7 to 2.8:
 - Use `int?` in `IJoypadApi.SetAnalog` overloads (instead of `object`) to match `Set` overloads. [commit](https://github.com/TASEmulators/BizHawk/commit/e621b878b832c636344b706b8985cc413756e78d)
