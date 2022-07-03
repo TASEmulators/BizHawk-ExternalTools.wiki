@@ -4,6 +4,7 @@
 - Merge `IGameInfoApi` into `IEmulationApi`. `IGameInfoApi` will remain with a deprecation warning for a while. [commit](https://github.com/TASEmulators/BizHawk/commit/b82ac3e2def8288fd4b7f392401bd19139a3c97e)
 - Deprecate constructors for `ExternalToolApplicability.*` attributes which take a `CoreSystem` enum in favour of new overloads which take a `string`. [commit](https://github.com/TASEmulators/BizHawk/commit/9bdf043f36e1e28d90c0039e1301cee88dd53850)
 	- You should use the constants in `VSystemID.Raw`, like in the HelloWorld sample (see linked commit), rather than string literals.
+- Rename `RomWhitelist` to `RomList`. [commit](https://github.com/TASEmulators/BizHawk/commit/f1162d491244986a39ec49fcda0b8f96877f7d21)
 
 2.7 to 2.8:
 - Use `int?` in `IJoypadApi.SetAnalog` overloads (instead of `object`) to match `Set` overloads. [commit](https://github.com/TASEmulators/BizHawk/commit/e621b878b832c636344b706b8985cc413756e78d)
