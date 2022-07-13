@@ -5,6 +5,7 @@
 - Deprecate constructors for `ExternalToolApplicability.*` attributes which take a `CoreSystem` enum in favour of new overloads which take a `string`. [commit](https://github.com/TASEmulators/BizHawk/commit/9bdf043f36e1e28d90c0039e1301cee88dd53850)
 	- You should use the constants in `VSystemID.Raw`, like in the HelloWorld sample (see linked commit), rather than string literals.
 - Rename `RomWhitelist` to `RomList`. [commit](https://github.com/TASEmulators/BizHawk/commit/f1162d491244986a39ec49fcda0b8f96877f7d21)
+- Change return type of `IEmulationApi.Disassemble` to `(string, int)` tuple. [commit](https://github.com/TASEmulators/BizHawk/commit/eb4e8d6cd777873bc26e553c4c2cbea70000ee6b)
 
 2.7 to 2.8:
 - Use `int?` in `IJoypadApi.SetAnalog` overloads (instead of `object`) to match `Set` overloads. [commit](https://github.com/TASEmulators/BizHawk/commit/e621b878b832c636344b706b8985cc413756e78d)
