@@ -32,10 +32,13 @@ MyTool
 │   ├─ dll
 │   │   ├─ BizHawk.Common.dll
 │   │   └─ ... (other stuff)
+│   ├─ ExternalTools
+│   │   └─ ... (probably empty)
 │   ├─ EmuHawk.exe
 │   └─ ... (other stuff)
 └─ src
-    └─ MyTool.csproj
+    ├─ MyTool.csproj
+    └─ ... (other stuff you'll add in a minute)
 ```
 
 Write this to `MyTool.csproj` (this will not be explained in this guide):
