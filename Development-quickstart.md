@@ -205,7 +205,16 @@ protected override void UpdateAfter()
 
 The paradigm shifts from Lua (apart from the language differences) are knowing where to put initialisation code (can't use APIs from the constructor, read on) and, assuming you're porting `gui.*` to WinForms, reworking UI to be event-based.
 
-> As of 2.5.2, the full execution order when loading an ext. tool is: `Activator.CreateInstance` / default constructor, `Form.Owner` prop setter, `ApiInjector.UpdateApis` (`[RequiredService]`/`[OptionalService]` props), `ServiceInjector.UpdateServices` (`[RequiredApi]`/`[OptionalApi]` props), setters of props inherited from `ToolFormBase`, `IToolFormAutoConfig` stuff, `[ConfigPersist]` stuff, `Form.Restart`, `Form.Show`
+> As of 2.5.2, the full execution order when loading an ext. tool is:
+> - `Activator.CreateInstance` / default constructor
+> - `Form.Owner` prop setter
+> - `ApiInjector.UpdateApis` (`[RequiredService]`/`[OptionalService]` props)
+> - `ServiceInjector.UpdateServices` (`[RequiredApi]`/`[OptionalApi]` props)
+> - setters of props inherited from `FormBase`/`ToolFormBase`
+> - `IToolFormAutoConfig` stuff
+> - `[ConfigPersist]` stuff
+> - `Form.Restart`
+> - `Form.Show`
 
 > TODO double-check the above in 2.8/2.9
 
