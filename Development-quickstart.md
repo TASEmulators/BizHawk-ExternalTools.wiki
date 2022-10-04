@@ -213,7 +213,7 @@ The paradigm shifts from Lua (apart from the language differences) are knowing w
 > - setters of props inherited from `FormBase`/`ToolFormBase`
 > - `IToolFormAutoConfig` stuff
 > - `[ConfigPersist]` stuff
-> - `Form.Restart`
+> - `IToolForm.Restart`
 > - `Form.Show`
 
 > TODO double-check the above in 2.8/2.9
