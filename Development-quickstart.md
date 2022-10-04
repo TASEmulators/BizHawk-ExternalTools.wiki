@@ -45,20 +45,24 @@ Write this to `MyTool.csproj` (this will not be explained in this guide):
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<LangVersion>9.0</LangVersion>
+		<BizHawkHomeDir>$(ProjectDir)../BizHawk/</BizHawkHomeDir><!-- if building EmuHawk from source, point to .../BizHawk/output/ -->
+		<LangVersion>10.0</LangVersion>
 		<Nullable>enable</Nullable>
 		<TargetFramework>net48</TargetFramework>
 	</PropertyGroup>
+	<PropertyGroup Condition=" '$(BIZHAWK_HOME)' != '' ">
+		<BizHawkHomeDir>$(BIZHAWK_HOME)/</BizHawkHomeDir>
+	</PropertyGroup>
 	<ItemGroup>
-		<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.0" PrivateAssets="all" />
+		<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
 		<Reference Include="System.Windows.Forms" />
-		<Reference Include="BizHawk.Client.Common" HintPath="$(ProjectDir)../BizHawk/dll/BizHawk.Client.Common.dll" />
-		<Reference Include="BizHawk.Client.EmuHawk" HintPath="$(ProjectDir)../BizHawk/EmuHawk.exe" />
-		<Reference Include="BizHawk.Common" HintPath="$(ProjectDir)../BizHawk/dll/BizHawk.Common.dll" />
-		<Reference Include="BizHawk.WinForms.Controls" HintPath="$(ProjectDir)../BizHawk/dll/BizHawk.WinForms.Controls.dll" />
+		<Reference Include="BizHawk.Client.Common" HintPath="$(BizHawkHomeDir)dll/BizHawk.Client.Common.dll" />
+		<Reference Include="BizHawk.Client.EmuHawk" HintPath="$(BizHawkHomeDir)EmuHawk.exe" />
+		<Reference Include="BizHawk.Common" HintPath="$(BizHawkHomeDir)dll/BizHawk.Common.dll" />
+		<Reference Include="BizHawk.WinForms.Controls" HintPath="$(BizHawkHomeDir)dll/BizHawk.WinForms.Controls.dll" />
 	</ItemGroup>
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Copy SourceFiles="$(OutputPath)$(MSBuildProjectName).dll" DestinationFolder="$(ProjectDir)../BizHawk/ExternalTools" />
+		<Copy SourceFiles="$(OutputPath)$(MSBuildProjectName).dll" DestinationFolder="$(BizHawkHomeDir)ExternalTools" />
 	</Target>
 </Project>
 ```
