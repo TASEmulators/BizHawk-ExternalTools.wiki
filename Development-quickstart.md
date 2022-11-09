@@ -84,6 +84,8 @@ dotnet build
 
 On Windows, build with your IDE, or from the command-line with `dotnet build` (in `MyTool\src`). Then, run with `.\EmuHawk.exe --open-ext-tool-dll=MyTool` (in `MyTool\BizHawk`).
 
+You can add a rom path after the `--open-ext-tool-dll` argument if you need one loaded for testing. Or, you could enable `File` > `Recent ROM` > `Autoload ROM`.
+
 > Note: If you build and run now, EmuHawk should open with **no extra window**. After the next step, doing the same should open EmuHawk **and an extra window**.
 
 # Entry point
