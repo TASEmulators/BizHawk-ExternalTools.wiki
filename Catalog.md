@@ -2,6 +2,7 @@ Jump to:
 - [Bk2Exporter by Team TASBot](#bk2exporter)
 - [Ecco_BizHawkTool by Upthorn](#ecco_bizhawktool)
 - [PokemonGBTASTool by CasualPokePlayer](#pokemongbtastool)
+- [Symphony of the Night Randomizer Tools by TalicZealot](#symphony-of-the-night-randomizer-tools)
 
 # Bk2Exporter
 by YoshiRulz for [Team TASBot](https://tas.bot)
@@ -23,6 +24,13 @@ Creates hitbox overlay and vital information display for Ecco series games.
 # PokemonGBTASTool
 by CasualPokePlayer
 
-An external tool meant to help with TASing Gen 1-2 games.
+An external tool meant to help with TASing Pokémon Gen 1-2 games.
 
 - for BizHawk 2.8: ~~binaries~~, [upstream source](https://github.com/CasualPokePlayer/PokemonGBTASTool/tree/eda0038c06d0a8b6a10c43363134ccd195c49c27)
+
+# Symphony of the Night Randomizer Tools
+by TalicZealot
+
+A collection of tools to enhance the [Castlevania: Symphony of the Night Randomizer](https://sotn.io/) experience.
+
+- for BizHawk 2.8: [binaries](https://github.com/TalicZealot/SotnRandoTools/releases/download/1.4.8/SotnRandoTools-1.4.8.zip), [upstream source](https://github.com/TalicZealot/SotnRandoTools/tree/1.4.8)
