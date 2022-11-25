@@ -363,5 +363,5 @@ protected override void UpdateAfter()
 
 And finally, if there's some EmuHawk functionality that you can't find in any of the `ToolFormBase` props, you can try accessing their `private` methods by reflection. That's out of the scope of this guide, but it would look something like this:
 ```csharp
-typeof(MainForm).GetMethod("TakeScreenshotClientToClipboard")!.Invoke(MainForm, new object?[0]);
+typeof(MainForm).GetMethod("TakeScreenshotClientToClipboard")!.Invoke(MainForm, Array.Empty<object?>());
 ```
