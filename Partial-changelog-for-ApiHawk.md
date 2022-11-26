@@ -6,8 +6,10 @@
 	- You should use the constants in `VSystemID.Raw`, like in the HelloWorld sample (see linked commit), rather than string literals.
 - Rename `RomWhitelist` to `RomList`. [commit](https://github.com/TASEmulators/BizHawk/commit/f1162d491244986a39ec49fcda0b8f96877f7d21)
 - Change return type of `IEmulationApi.Disassemble` to `(string, int)` tuple. [commit](https://github.com/TASEmulators/BizHawk/commit/eb4e8d6cd777873bc26e553c4c2cbea70000ee6b)
+- Change `SocketServer.SendScreenshot` to include the same length prefix in its sent message as `SendString`. [commit](https://github.com/TASEmulators/BizHawk/commit/c49a8d338c231eabb3c9fac23690684faecd2db7)
 
 2.7 to 2.8:
+- meta: The .NET 6 SDK is now required for working with BizHawk. The VS installer will automatically include this with VS2019 updates.
 - Use `int?` in `IJoypadApi.SetAnalog` overloads (instead of `object`) to match `Set` overloads. [commit](https://github.com/TASEmulators/BizHawk/commit/e621b878b832c636344b706b8985cc413756e78d)
 - Add optional `duration` param to `IGuiApi.AddMessage` (overrides config for a single call). [commit](https://github.com/TASEmulators/BizHawk/commit/267f48eebde6da92846f8e8805efde0a2e27b639)
 - Add `IInputApi.GetPressedButtons`, deprecating `IInputApi.Get`. [commit](https://github.com/TASEmulators/BizHawk/commit/1f8d6e0022680051f2636d0005848013facd7a78)
@@ -27,9 +29,12 @@
 
 2.6.1 to 2.6.2:
 - Remove methods `IEmuClientApi.GetInput` and `IEmuClientApi.SetInput`. If you were using these, you may find a lot of missing types when updating. `IInputApi` (host) and `IJoypadApi` (virtual), which were the preferred choice, are now the only public APIs for input. [commit](https://github.com/TASVideos/BizHawk/commit/c11d410fb7a7f2534d6e2ff8398d30dba0e93ff2)
-- Changed encoding used by `SocketServer` from ASCII to UTF-8. [commit](https://github.com/TASVideos/BizHawk/commit/45488f2667496b38a6c69086eab7c44776f8d2f3)
-- Added params to `SocketServer.SendString` and `SocketServer.ReceiveMessage` for overriding the default encoding. [commit](https://github.com/TASVideos/BizHawk/commit/45488f2667496b38a6c69086eab7c44776f8d2f3)
-- Refactored some `abstract` properties in `IToolForm` (superinterface of `IExternalToolForm`). [commit](https://github.com/TASVideos/BizHawk/commit/838f571e0b9e4ca546663cdb41d9a4b3a4a3edd4)
+- Change encoding used by `SocketServer` from ASCII to UTF-8. [commit](https://github.com/TASVideos/BizHawk/commit/45488f2667496b38a6c69086eab7c44776f8d2f3)
+- Add params to `SocketServer.SendString` and `SocketServer.ReceiveMessage` for overriding the default encoding. [commit](https://github.com/TASVideos/BizHawk/commit/45488f2667496b38a6c69086eab7c44776f8d2f3)
+- Change `SocketServer.SendString` to prefix the sent message with length, and change `SocketServer.ReceiveMessage` (now renamed `ReceiveString`) to expect the same. [commit](https://github.com/TASEmulators/BizHawk/commit/b1602dae06c6f7446f2d9ca3e6b81860638aaca5)
+	- You can still use `SocketServer.SendBytes` to send arbitrary messages, though at that point you might as well ditch the whole wrapper. It's only needed for Lua.
+	- `SocketServer.SendScreenshot` was missed, so it **does not** prefix the **sent** message with length, though it **does** expect the **received** message to be prefixed.
+- Refactor some `abstract` properties in `IToolForm` (superinterface of `IExternalToolForm`). [commit](https://github.com/TASVideos/BizHawk/commit/838f571e0b9e4ca546663cdb41d9a4b3a4a3edd4)
 	- This is to make the semantics of "hidden"/"background" tools clearer. If you plan making your tool run in the background, look to the sole example of RAM Watch (in the linked commit).
 	- If your tool has `EmuHawk.ToolFormBase` as a supertype, no change is required.
 
