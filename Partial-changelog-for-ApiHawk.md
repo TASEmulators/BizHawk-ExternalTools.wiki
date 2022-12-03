@@ -7,6 +7,7 @@
 - Rename `RomWhitelist` to `RomList`. [commit](https://github.com/TASEmulators/BizHawk/commit/f1162d491244986a39ec49fcda0b8f96877f7d21)
 - Change return type of `IEmulationApi.Disassemble` to `(string, int)` tuple. [commit](https://github.com/TASEmulators/BizHawk/commit/eb4e8d6cd777873bc26e553c4c2cbea70000ee6b)
 - Change `SocketServer.SendScreenshot` to include the same length prefix in its sent message as `SendString`. [commit](https://github.com/TASEmulators/BizHawk/commit/c49a8d338c231eabb3c9fac23690684faecd2db7)
+- Add `IUserDataApi.Keys`. [commit](https://github.com/TASEmulators/BizHawk/commit/cba206efeca261f3b26d51aaeb87fa634ca6b08c)
 
 2.7 to 2.8:
 - meta: The .NET 6 SDK is now required for working with BizHawk. The VS installer will automatically include this with VS2019 updates.
