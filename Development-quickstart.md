@@ -331,7 +331,7 @@ namespace Net.MyStuff.SMBAutosaveTool
 			var nextSlot = ((_prevSlot ?? 0) + 1) % 10;
 			APIs.SaveState.SaveSlot(nextSlot);
 			_lblLevel.Text = $"You are in World {level}, load slot {nextSlot} to restart";
-			if (_prevSlot != null) _lblLevel.Text += $" or {_prevSlot} to go back to {_prevLevel}";
+			if (_prevSlot is not null) _lblLevel.Text += $" or {_prevSlot} to go back to {_prevLevel}";
 			_prevSlot = nextSlot;
 			_prevLevel = level;
 		}
