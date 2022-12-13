@@ -130,7 +130,8 @@ namespace Net.MyStuff.MyTool
 	[ExternalTool("MyTool")]
 	public sealed class MyToolForm : ToolFormBase, IExternalToolForm
 	{
-		protected override string WindowTitleStatic => "MyTool"; // required when superclass is ToolFormBase
+		protected override string WindowTitleStatic // required when superclass is ToolFormBase
+			=> "MyTool";
 
 		// ...
 	}
@@ -153,14 +154,16 @@ namespace Net.MyStuff.MyTool
 	[ExternalTool("MyTool")]
 	public sealed class MyToolForm : ToolFormBase, IExternalToolForm
 	{
-		protected override string WindowTitleStatic => "MyTool";
+		protected override string WindowTitleStatic
+			=> "MyTool";
 
 		public MyToolForm()
 		{
 			ClientSize = new Size(480, 320);
 			SuspendLayout();
 			Controls.Add(new Label { AutoSize = true, Text = "Hello, world!" });
-			ResumeLayout();
+			ResumeLayout(performLayout: false);
+			PerformLayout();
 		}
 	}
 }
@@ -177,12 +180,11 @@ namespace Net.MyStuff.MyTool
 	[ExternalTool("MyTool")]
 	public sealed partial class MyToolForm : ToolFormBase, IExternalToolForm
 	{
-		protected override string WindowTitleStatic => "MyTool";
+		protected override string WindowTitleStatic
+			=> "MyTool";
 
 		public MyToolForm()
-		{
-			InitializeComponent(); // defined in MyToolForm.Designer.cs, an auto-generated file made by the WinForms Designer
-		}
+			=> InitializeComponent(); // defined in MyToolForm.Designer.cs, an auto-generated file made by the WinForms Designer
 	}
 }
 ```
@@ -209,7 +211,7 @@ protected override void UpdateAfter()
 }
 ```
 
-The paradigm shifts from Lua (apart from the language differences) are knowing where to put initialisation code (can't use APIs from the constructor, read on) and, assuming you're porting `gui.*` to WinForms, reworking UI to be event-based.
+The paradigm shifts from Lua (apart from the language differences) are knowing where to put initialisation code (can't use APIs from the constructor, read on) and, assuming you're porting `gui.*` to WinForms, reworking UI events to work across threads.
 
 > As of 2.5.2, the full execution order when loading an ext. tool is:
 > - `Activator.CreateInstance` / default constructor
@@ -228,41 +230,35 @@ Along with `[ExternalTool]`, you can apply one of the `[ExternalToolApplicabilit
 
 # Using the APIs
 
-There are over a dozen APIs available, mostly the same as in Lua. In .NET, these are represented as interfaces.
+There are over a dozen APIs available, mostly the same as in Lua. In .NET, these are represented as interfaces. Use your IDE's autocomplete to explore the APIs (start from `ApiContainer`), or check BizHawk's source.
 EmuHawk will try to pass your tool an object which inherits the API interface when you apply the `[OptionalApi]` attribute to a mutable property:
 ```csharp
 [OptionalApi]
 public IGameInfoApi? _maybeGameInfoAPI { get; set; }
 
 public override void Restart()
-{
-	lblLoadedGame.Text = _maybeGameInfoAPI?.GetRomName() ?? "(no game info available)"; // use your IDE to explore the APIs, or check BizHawk's source
-	// where lblLoadedGame is a field of type Label, initialised in the constructor
-}
+	=> lblLoadedGame.Text = _maybeGameInfoAPI?.GetRomName() ?? "(no game info available)"; // where `lblLoadedGame` is a `Label`, initialised in the constructor
 ```
 If you instead use the `[RequiredApi]` attribute, EmuHawk will refuse to load your tool if it fails to fulfil the API. That only happens when something goes wrong, so it's easier to just assume everything is working:
 ```csharp
 [RequiredApi]
 public IGameInfoApi? _maybeGameInfoAPI { get; set; }
 
-private IGameInfoApi GameInfoAPI => _maybeGameInfoAPI!;
-// you could also inline this, using the `!` operator everywhere, just remember that a null value means the constructor hasn't finished (these props are set after the ctor) or something has gone wrong
+private IGameInfoApi GameInfoAPI
+	=> _maybeGameInfoAPI!; // you could also inline this, using the `!` operator everywhere, just remember that a null value means the constructor hasn't finished (these props are set after the ctor) or something has gone wrong
 
 public override void Restart()
-{
-	lblLoadedGame.Text = GameInfoAPI.GetRomName();
-}
+	=> lblLoadedGame.Text = GameInfoAPI.GetRomName();
 ```
 And doing this for every API you want to use would be annoying, so to save you the trouble there's an `ApiContainer` which holds all of them:
 ```csharp
 public ApiContainer? _maybeAPIContainer { get; set; }
 
-private ApiContainer APIs => _maybeAPIContainer!;
+private ApiContainer APIs
+	=> _maybeAPIContainer!;
 
 public override void Restart()
-{
-	lblLoadedGame.Text = APIs.GameInfo.GetRomName();
-}
+	=> lblLoadedGame.Text = APIs.GameInfo.GetRomName();
 ```
 
 > In case you missed it: `[RequiredApi]`/`[OptionalApi]` properties don't get an object assigned to them until **after the constructor** has finished. The same is true of `ApiContainer` properties.
@@ -291,29 +287,33 @@ namespace Net.MyStuff.SMBAutosaveTool
 	{
 		public ApiContainer? _maybeAPIContainer { get; set; }
 
-		private readonly Label _lblLevel;
+		private readonly Label _lblLevel = new() { AutoSize = true };
 
 		private string _prevLevel = "1-1";
 
 		private int? _prevSlot = null;
 
-		private ApiContainer APIs => _maybeAPIContainer!;
+		private ApiContainer APIs
+			=> _maybeAPIContainer!;
 
-		protected override string WindowTitleStatic => "SMB Autosave";
+		protected override string WindowTitleStatic
+			=> "SMB Autosave";
 
 		public SMBAutosaveToolForm()
 		{
 			ClientSize = new Size(480, 320);
 			SuspendLayout();
-			Controls.Add(_lblLevel = new Label { AutoSize = true });
-			ResumeLayout();
+			Controls.Add(_lblLevel);
+			ResumeLayout(performLayout: false);
+			PerformLayout();
 		}
 
 		private string ReadLevel()
 		{
 			var bytes = APIs.Memory.ReadByteRange(0x075C, 9);
-			if (bytes[8] == 0 || bytes[8] == 0xFF) return _prevLevel; // in the main menu
-			return $"{bytes[3] + 1}-{bytes[0] + 1}";
+			return bytes[8] is 0 or 0xFF
+				? _prevLevel // in the main menu
+				: $"{bytes[3] + 1}-{bytes[0] + 1}";
 		}
 
 		public override void Restart()
@@ -354,8 +354,10 @@ protected override void UpdateAfter()
 {
 	// ...
 	APIs.SaveState.SaveSlot(nextSlot);
+
 	Config!.SaveSlot = nextSlot;
 	((MainForm) MainForm).UpdateStatusSlots();
+
 	_lblLevel.Text = $"You are in World {level}, load slot {nextSlot} to restart";
 	// ...
 }
