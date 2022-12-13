@@ -310,7 +310,7 @@ namespace Net.MyStuff.SMBAutosaveTool
 
 		private string ReadLevel()
 		{
-			var bytes = APIs.Memory.ReadByteRange(0x075C, 9);
+			var bytes = APIs.Memory.ReadByteRange(0x075CL, 9);
 			return bytes[8] is 0 or 0xFF
 				? _prevLevel // in the main menu
 				: $"{bytes[3] + 1}-{bytes[0] + 1}";
