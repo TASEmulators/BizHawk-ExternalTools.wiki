@@ -47,13 +47,12 @@ Write this to `MyTool.csproj` (this will not be explained in this guide):
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<BizHawkHomeDir>$(ProjectDir)../BizHawk/</BizHawkHomeDir><!-- if building EmuHawk from source, point to .../BizHawk/output/ -->
 		<LangVersion>10.0</LangVersion>
 		<Nullable>enable</Nullable>
 		<TargetFramework>net48</TargetFramework>
 	</PropertyGroup>
-	<PropertyGroup Condition=" '$(BIZHAWK_HOME)' != '' ">
-		<BizHawkHomeDir>$(BIZHAWK_HOME)/</BizHawkHomeDir>
+	<PropertyGroup Condition=" '$(BIZHAWK_DATA_HOME)' == '' ">
+		<BIZHAWK_DATA_HOME>$(ProjectDir)../BizHawk/</BIZHAWK_DATA_HOME><!-- if building EmuHawk from source, point to $(ProjectDir)../BizHawk/output/ -->
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
@@ -64,7 +63,7 @@ Write this to `MyTool.csproj` (this will not be explained in this guide):
 		<Reference Include="BizHawk.WinForms.Controls" HintPath="$(BizHawkHomeDir)dll/BizHawk.WinForms.Controls.dll" />
 	</ItemGroup>
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Copy SourceFiles="$(OutputPath)$(MSBuildProjectName).dll" DestinationFolder="$(BizHawkHomeDir)ExternalTools" />
+		<Copy SourceFiles="$(OutputPath)$(MSBuildProjectName).dll" DestinationFolder="$(BIZHAWK_DATA_HOME)ExternalTools" />
 	</Target>
 </Project>
 ```
