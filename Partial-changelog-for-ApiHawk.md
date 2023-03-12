@@ -10,6 +10,8 @@
 - Add `IUserDataApi.Keys`. [commit](https://github.com/TASEmulators/BizHawk/commit/cba206efeca261f3b26d51aaeb87fa634ca6b08c)
 - Change the return type of `IMemoryApi.ReadByteRange` from `List<byte>` to `IReadOnlyList<byte>`, the type of the `memoryblock` param of `IMemoryApi.WriteByteRange` from `List<byte>` to `IReadOnlyList<byte>`, and the return type of `IMemoryApi.GetMemoryDomainList` from `List<string>` to `IReadOnlyCollection<string>`. [commit](https://github.com/TASEmulators/BizHawk/commit/1bdff05442f85e8618997d9e3f66cb774763a0a5)
 - Change the return type of `IEmuClientApi.LoadState`, `IEmuClientApi.OpenRom`, `ISaveStateApi.Load`, and `ISaveStateApi.LoadSlot` from `void` to `bool`. [commit 1](https://github.com/TASEmulators/BizHawk/commit/ec6fe5fcf18b48f85b81ed80b00220392290537b), [commit 2](https://github.com/TASEmulators/BizHawk/commit/3f4aee0154b05fcc3da36695d7ecd43f4a3859f0)
+- Deprecate IGuiApi.DrawText in favour of new method PixelText (to match Lua). [commit](https://github.com/TASEmulators/BizHawk/commit/6387291e37e9dafde17bdc56a04f86c3e3bca3d1)
+- Change `ApiContainer.MemoryEvents` and `ApiContainer.MemorySaveState` to return `null` instead of throwing if the loaded core doesn't support the necessary features. [commit](https://github.com/TASEmulators/BizHawk/commit/2fca4282a9332da32eaa267d3e1bd9f22a1cd62d)
 
 2.7 to 2.8:
 - meta: The .NET 6 SDK is now required for working with BizHawk. The VS installer will automatically include this with VS2019 updates.
