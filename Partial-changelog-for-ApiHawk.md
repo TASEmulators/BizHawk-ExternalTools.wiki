@@ -1,4 +1,7 @@
-2.8 to 2.9 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+2.9 to 2.9.1 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+- (nothing yet)
+
+2.8 to 2.9:
 - Change return type of `IEmulationApi.GetRegisters` and `IMovieApi.GetHeader` from `Dictionary` to `IReadOnlyDictionary`, and change return type of `IMovie.GetComments` and `IMovie.GetSubtitles` from `List` to `IReadOnlyList`. [commit](https://github.com/TASEmulators/BizHawk/commit/5f3199acf3d44c090000841f391b19c07cb77ac9)
 - Remove useless yield methods from `IEmulationApi`. [commit](https://github.com/TASEmulators/BizHawk/commit/64505fd23ea7834dc4ae1424bac0c48b9dcd7623)
 - Merge `IGameInfoApi` into `IEmulationApi`. `IGameInfoApi` will remain with a deprecation warning for a while. [commit](https://github.com/TASEmulators/BizHawk/commit/b82ac3e2def8288fd4b7f392401bd19139a3c97e)
