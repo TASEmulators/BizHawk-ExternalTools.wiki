@@ -28,14 +28,14 @@ by [tommai78101](https://github.com/tommai78101)
 - for BizHawk 2.9: [binaries](https://github.com/tommai78101/Bizhawk-GeneticAlgorithmBot/releases/tag/1.0.2), [upstream source](https://github.com/tommai78101/Bizhawk-GeneticAlgorithmBot/tree/f46d515e32ceb727dd3c6dceb212e16b75026da5)
 
 # PokemonGBTASTool
-by CasualPokePlayer
+by [CasualPokePlayer](https://github.com/CasualPokePlayer)
 
 An external tool meant to help with TASing Pokémon Gen 1-2 games.
 
 - for BizHawk 2.8: ~~binaries~~, [upstream source](https://github.com/CasualPokePlayer/PokemonGBTASTool/tree/eda0038c06d0a8b6a10c43363134ccd195c49c27)
 
 # Symphony of the Night Randomizer Tools
-by TalicZealot
+by [TalicZealot](https://github.com/TalicZealot)
 
 A collection of tools to enhance the [Castlevania: Symphony of the Night Randomizer](https://sotn.io/) experience.
 
