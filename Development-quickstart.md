@@ -57,10 +57,10 @@ Write this to `MyTool.csproj` (this will not be explained in this guide):
 	<ItemGroup>
 		<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
 		<Reference Include="System.Windows.Forms" />
-		<Reference Include="BizHawk.Client.Common" HintPath="$(BizHawkHomeDir)dll/BizHawk.Client.Common.dll" />
-		<Reference Include="BizHawk.Client.EmuHawk" HintPath="$(BizHawkHomeDir)EmuHawk.exe" />
-		<Reference Include="BizHawk.Common" HintPath="$(BizHawkHomeDir)dll/BizHawk.Common.dll" />
-		<Reference Include="BizHawk.WinForms.Controls" HintPath="$(BizHawkHomeDir)dll/BizHawk.WinForms.Controls.dll" />
+		<Reference Include="BizHawk.Client.Common" HintPath="$(BIZHAWK_DATA_HOME)dll/BizHawk.Client.Common.dll" />
+		<Reference Include="BizHawk.Client.EmuHawk" HintPath="$(BIZHAWK_DATA_HOME)EmuHawk.exe" />
+		<Reference Include="BizHawk.Common" HintPath="$(BIZHAWK_DATA_HOME)dll/BizHawk.Common.dll" />
+		<Reference Include="BizHawk.WinForms.Controls" HintPath="$(BIZHAWK_DATA_HOME)dll/BizHawk.WinForms.Controls.dll" />
 	</ItemGroup>
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
 		<Copy SourceFiles="$(OutputPath)$(MSBuildProjectName).dll" DestinationFolder="$(BIZHAWK_DATA_HOME)ExternalTools" />
