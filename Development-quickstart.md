@@ -12,7 +12,7 @@ Looking to make your own external tool? All you need is a bit of C# experience a
 It's theoretically possible to use [F#](https://github.com/TASEmulators/BizHawk/tree/ext-tool-fsharp) or VB.NET instead of C#. No-one's been foolish enough to try yet. (Except me, see F# link --yoshi)
 
 The rest of this guide is aimed at 2.6.2. You may be able to follow along while referencing an older version, but this is not recommended.
-> Note: I haven't had time to double-check this guide against 2.8, but it should be identical modulo [a few changes to method signatures](https://github.com/TASEmulators/BizHawk-ExternalTools/wiki/Partial-changelog-for-ApiHawk). —Yoshi
+> Note: I haven't had time to double-check this guide against 2.9, but it should be identical modulo [a few changes to method signatures](https://github.com/TASEmulators/BizHawk-ExternalTools/wiki/Partial-changelog-for-ApiHawk). —Yoshi
 
 Jump to:
 - [Setup](#setup)
