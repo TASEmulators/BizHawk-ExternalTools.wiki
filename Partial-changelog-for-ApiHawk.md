@@ -1,5 +1,8 @@
-2.9 to 2.9.1 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+2.9.1 to 2.9.2 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
 - (nothing yet)
+
+2.9 to 2.9.1:
+- (no changes)
 
 2.8 to 2.9:
 - Change return type of `IEmulationApi.GetRegisters` and `IMovieApi.GetHeader` from `Dictionary` to `IReadOnlyDictionary`, and change return type of `IMovie.GetComments` and `IMovie.GetSubtitles` from `List` to `IReadOnlyList`. [commit](https://github.com/TASEmulators/BizHawk/commit/5f3199acf3d44c090000841f391b19c07cb77ac9)
