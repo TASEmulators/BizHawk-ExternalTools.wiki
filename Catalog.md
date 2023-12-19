@@ -37,7 +37,7 @@ by [Kakumi](https://github.com/Kakumi)
 
 A tool that automates certain actions to find the perfect legitimate Pokémon for supported Pokémon games.
 
-- for BizHawk 2.9.1: [binaries](https://github.com/Kakumi/Pokebot/releases/tag/v1.1.1), [upstream source](https://github.com/Kakumi/Pokebot/commit/36dba182e41181a9dec218717e2b393b063c476b)
+- for BizHawk 2.9.1: [binaries](https://github.com/Kakumi/Pokebot/releases/tag/v1.1.1), [upstream source](https://github.com/Kakumi/Pokebot/tree/v1.1.1)
 
 # PokemonGBTASTool
 by [CasualPokePlayer](https://github.com/CasualPokePlayer)
@@ -51,4 +51,4 @@ by [TalicZealot](https://github.com/TalicZealot)
 
 A collection of tools to enhance the [Castlevania: Symphony of the Night Randomizer](https://sotn.io/) experience.
 
-- for BizHawk 2.8: [binaries](https://github.com/TalicZealot/SotnRandoTools/releases/download/1.4.8/SotnRandoTools-1.4.8.zip), [upstream source](https://github.com/TalicZealot/SotnRandoTools/tree/1.4.8)
+- for BizHawk 2.8: [binaries](https://github.com/TalicZealot/SotnRandoTools/releases/tag/1.4.8), [upstream source](https://github.com/TalicZealot/SotnRandoTools/tree/1.4.8)
