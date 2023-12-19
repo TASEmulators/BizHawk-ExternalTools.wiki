@@ -2,6 +2,7 @@ Jump to:
 - [Bk2Exporter by Team TASBot](#bk2exporter)
 - [Ecco_BizHawkTool by Upthorn](#ecco_bizhawktool)
 - [GeneticAlgorithmBot by tommai78101](#geneticalgorithmbot)
+- [Pokebot by Kakumi](#pokebot)
 - [PokemonGBTASTool by CasualPokePlayer](#pokemongbtastool)
 - [Symphony of the Night Randomizer Tools by TalicZealot](#symphony-of-the-night-randomizer-tools)
 
@@ -30,6 +31,13 @@ Creates hitbox overlay and vital information display for Ecco series games.
 by [tommai78101](https://github.com/tommai78101)
 
 - for BizHawk 2.9: [binaries](https://github.com/tommai78101/Bizhawk-GeneticAlgorithmBot/releases/tag/1.0.2), [upstream source](https://github.com/tommai78101/Bizhawk-GeneticAlgorithmBot/tree/f46d515e32ceb727dd3c6dceb212e16b75026da5)
+
+# Pokebot
+by [Kakumi](https://github.com/Kakumi)
+
+A tool that automates certain actions to find the perfect legitimate Pokémon for supported Pokémon games.
+
+- for BizHawk 2.9.1: [binaries](https://github.com/Kakumi/Pokebot/releases/tag/v1.1.1), [upstream source](https://github.com/Kakumi/Pokebot/commit/36dba182e41181a9dec218717e2b393b063c476b)
 
 # PokemonGBTASTool
 by [CasualPokePlayer](https://github.com/CasualPokePlayer)
