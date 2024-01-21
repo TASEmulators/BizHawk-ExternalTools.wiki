@@ -101,8 +101,7 @@ namespace Net.MyStuff.MyTool;
 using BizHawk.Client.Common;
 
 [ExternalTool("MyTool")] // this appears in the Tools > External Tools submenu in EmuHawk
-public sealed class MyToolForm : IExternalToolForm
-{
+public sealed class MyToolForm : IExternalToolForm {
 	// ...
 }
 ```
@@ -116,8 +115,7 @@ using System.Windows.Forms;
 using BizHawk.Client.Common;
 
 [ExternalTool("MyTool")]
-public sealed class MyToolForm : Form, IExternalToolForm
-{
+public sealed class MyToolForm : Form, IExternalToolForm {
 	// ...
 }
 ```
@@ -130,8 +128,7 @@ using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk;
 
 [ExternalTool("MyTool")]
-public sealed class MyToolForm : ToolFormBase, IExternalToolForm
-{
+public sealed class MyToolForm : ToolFormBase, IExternalToolForm {
 	protected override string WindowTitleStatic // required when superclass is ToolFormBase
 		=> "MyTool";
 
@@ -153,13 +150,11 @@ using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk;
 
 [ExternalTool("MyTool")]
-public sealed class MyToolForm : ToolFormBase, IExternalToolForm
-{
+public sealed class MyToolForm : ToolFormBase, IExternalToolForm {
 	protected override string WindowTitleStatic
 		=> "MyTool";
 
-	public MyToolForm()
-	{
+	public MyToolForm() {
 		ClientSize = new Size(480, 320);
 		SuspendLayout();
 		Controls.Add(new Label { AutoSize = true, Text = "Hello, world!" });
@@ -178,8 +173,7 @@ using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk;
 
 [ExternalTool("MyTool")]
-public sealed partial class MyToolForm : ToolFormBase, IExternalToolForm
-{
+public sealed partial class MyToolForm : ToolFormBase, IExternalToolForm {
 	protected override string WindowTitleStatic
 		=> "MyTool";
 
@@ -194,18 +188,15 @@ No further help with WinForms will be given in this guide.
 
 If you have experience with the Lua API, you may be wondering where the main `frameadvance` loop is. Initialisation code, anything that would be before the main loop in Lua, goes in either the constructor or `Restart`, and code which should run once per frame goes in `UpdateAfter`:
 ```csharp
-public MyToolForm() // this is the constructor for the MyToolForm class
-{
+public MyToolForm() { // this is the constructor for the MyToolForm class
 	// executed once ever
 }
 
-public override void Restart()
-{
+public override void Restart() {
 	// executed once after the constructor, and again every time a rom is loaded or reloaded
 }
 
-protected override void UpdateAfter()
-{
+protected override void UpdateAfter() {
 	// executed after every frame (except while turboing, use FastUpdateAfter for that)
 }
 ```
@@ -282,8 +273,7 @@ using BizHawk.Client.EmuHawk;
 	CoreSystem.NES,
 	"EA343F4E445A9050D4B4FBAC2C77D0693B1D0922", // U
 	"AB30029EFEC6CCFC5D65DFDA7FBC6E6489A80805")] // E
-public sealed class SMBAutosaveToolForm : ToolFormBase, IExternalToolForm
-{
+public sealed class SMBAutosaveToolForm : ToolFormBase, IExternalToolForm {
 	public ApiContainer? _maybeAPIContainer { get; set; }
 
 	private readonly Label _lblLevel = new() { AutoSize = true };
@@ -298,8 +288,7 @@ public sealed class SMBAutosaveToolForm : ToolFormBase, IExternalToolForm
 	protected override string WindowTitleStatic
 		=> "SMB Autosave";
 
-	public SMBAutosaveToolForm()
-	{
+	public SMBAutosaveToolForm() {
 		ClientSize = new Size(480, 320);
 		SuspendLayout();
 		Controls.Add(_lblLevel);
@@ -307,23 +296,20 @@ public sealed class SMBAutosaveToolForm : ToolFormBase, IExternalToolForm
 		PerformLayout();
 	}
 
-	private string ReadLevel()
-	{
+	private string ReadLevel() {
 		var bytes = APIs.Memory.ReadByteRange(0x075CL, 9);
 		return bytes[8] is 0 or 0xFF
 			? _prevLevel // in the main menu
 			: $"{bytes[3] + 1}-{bytes[0] + 1}";
 	}
 
-	public override void Restart()
-	{
+	public override void Restart() {
 		_prevLevel = "1-1"; // ReadLevel returns this when in the main menu, need to reset it
 		_lblLevel.Text = $"You are in World {ReadLevel()}";
 		APIs.EmuClient.StateLoaded += (_, _) => _prevLevel = ReadLevel(); // without this, loading a state would cause UpdateAfter to save a state because the level would be different
 	}
 
-	protected override void UpdateAfter()
-	{
+	protected override void UpdateAfter() {
 		var level = ReadLevel();
 		if (level == _prevLevel) return; // no change, short-circuit
 		// else the player has just gone to the next level
@@ -348,8 +334,7 @@ If your tool form inherits `ToolFormBase`, it has a `MainForm` property that you
 
 With these two hacks, the SMB autosave is fully-functional.
 ```csharp
-protected override void UpdateAfter()
-{
+protected override void UpdateAfter() {
 	// ...
 	APIs.SaveState.SaveSlot(nextSlot);
 
