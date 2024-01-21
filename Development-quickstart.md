@@ -46,7 +46,7 @@ Write this to `MyTool.csproj` (this will not be explained in this guide):
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<LangVersion>10.0</LangVersion>
+		<LangVersion>12.0</LangVersion>
 		<Nullable>enable</Nullable>
 		<TargetFramework>net48</TargetFramework>
 	</PropertyGroup>
@@ -62,6 +62,7 @@ Write this to `MyTool.csproj` (this will not be explained in this guide):
 		<Reference Include="BizHawk.Client.Common" HintPath="$(BIZHAWK_HOME)dll/BizHawk.Client.Common.dll" />
 		<Reference Include="BizHawk.Client.EmuHawk" HintPath="$(BIZHAWK_HOME)EmuHawk.exe" />
 		<Reference Include="BizHawk.Common" HintPath="$(BIZHAWK_HOME)dll/BizHawk.Common.dll" />
+		<Reference Include="BizHawk.Emulation.Common" HintPath="$(BIZHAWK_HOME)dll/BizHawk.Emulation.Common.dll" />
 		<Reference Include="BizHawk.WinForms.Controls" HintPath="$(BIZHAWK_HOME)dll/BizHawk.WinForms.Controls.dll" />
 	</ItemGroup>
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
@@ -95,49 +96,46 @@ You can add a rom path after the `--open-ext-tool-dll` argument if you need one 
 
 The way EmuHawk finds ext. tools is by going through each assembly (`.dll` file) in the `ExternalTools` dir, and looking for classes which **inherit the interface `IExternalToolForm` and have the `[ExternalTool]` attribute**. That looks like this (write to `MyTool/src/MyToolForm.cs`):
 ```csharp
+namespace Net.MyStuff.MyTool;
+
 using BizHawk.Client.Common;
 
-namespace Net.MyStuff.MyTool
+[ExternalTool("MyTool")] // this appears in the Tools > External Tools submenu in EmuHawk
+public sealed class MyToolForm : IExternalToolForm
 {
-	[ExternalTool("MyTool")] // this appears in the Tools > External Tools submenu in EmuHawk
-	public sealed class MyToolForm : IExternalToolForm
-	{
-		// ...
-	}
+	// ...
 }
 ```
 That's technically the only requirement, but because it's inconvenient to reimplement things, there are helpers for you to use.
 First of all, you can create a window with WinForms, the UI framework used in EmuHawk, and it will be recognised.
 ```csharp
+namespace Net.MyStuff.MyTool;
+
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
 
-namespace Net.MyStuff.MyTool
+[ExternalTool("MyTool")]
+public sealed class MyToolForm : Form, IExternalToolForm
 {
-	[ExternalTool("MyTool")]
-	public sealed class MyToolForm : Form, IExternalToolForm
-	{
-		// ...
-	}
+	// ...
 }
 ```
 If you've copied this into your IDE you'll have noticed that this is still missing implementations for `IExternalToolForm`.
 We have a class `ToolFormBase` which provides default implementations, and does a few other things:
 ```csharp
+namespace Net.MyStuff.MyTool;
+
 using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk;
 
-namespace Net.MyStuff.MyTool
+[ExternalTool("MyTool")]
+public sealed class MyToolForm : ToolFormBase, IExternalToolForm
 {
-	[ExternalTool("MyTool")]
-	public sealed class MyToolForm : ToolFormBase, IExternalToolForm
-	{
-		protected override string WindowTitleStatic // required when superclass is ToolFormBase
-			=> "MyTool";
+	protected override string WindowTitleStatic // required when superclass is ToolFormBase
+		=> "MyTool";
 
-		// ...
-	}
+	// ...
 }
 ```
 `ToolFormBase` inherits `Form` so it still participates in WinForms.
@@ -146,49 +144,47 @@ namespace Net.MyStuff.MyTool
 
 Whichever superclass you pick, WinForms UI elements can be created programmatically:
 ```csharp
+namespace Net.MyStuff.MyTool;
+
 using System.Drawing;
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk;
 
-namespace Net.MyStuff.MyTool
+[ExternalTool("MyTool")]
+public sealed class MyToolForm : ToolFormBase, IExternalToolForm
 {
-	[ExternalTool("MyTool")]
-	public sealed class MyToolForm : ToolFormBase, IExternalToolForm
-	{
-		protected override string WindowTitleStatic
-			=> "MyTool";
+	protected override string WindowTitleStatic
+		=> "MyTool";
 
-		public MyToolForm()
-		{
-			ClientSize = new Size(480, 320);
-			SuspendLayout();
-			Controls.Add(new Label { AutoSize = true, Text = "Hello, world!" });
-			ResumeLayout(performLayout: false);
-			PerformLayout();
-		}
+	public MyToolForm()
+	{
+		ClientSize = new Size(480, 320);
+		SuspendLayout();
+		Controls.Add(new Label { AutoSize = true, Text = "Hello, world!" });
+		ResumeLayout(performLayout: false);
+		PerformLayout();
 	}
 }
 ```
 ...or using a WYSIWYG editor in VS or Rider:
 ```csharp
+namespace Net.MyStuff.MyTool;
+
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk;
 
-namespace Net.MyStuff.MyTool
+[ExternalTool("MyTool")]
+public sealed partial class MyToolForm : ToolFormBase, IExternalToolForm
 {
-	[ExternalTool("MyTool")]
-	public sealed partial class MyToolForm : ToolFormBase, IExternalToolForm
-	{
-		protected override string WindowTitleStatic
-			=> "MyTool";
+	protected override string WindowTitleStatic
+		=> "MyTool";
 
-		public MyToolForm()
-			=> InitializeComponent(); // defined in MyToolForm.Designer.cs, an auto-generated file made by the WinForms Designer
-	}
+	public MyToolForm()
+		=> InitializeComponent(); // defined in MyToolForm.Designer.cs, an auto-generated file made by the WinForms Designer
 }
 ```
 
@@ -273,71 +269,70 @@ public override void Restart()
 The purpose of this tool is to automatically create savestates at the start of each level while playing *Super Mario Bros.* (SMB1).
 
 ```csharp
+namespace Net.MyStuff.SMBAutosaveTool;
+
 using System.Drawing;
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk;
 
-namespace Net.MyStuff.SMBAutosaveTool
+[ExternalTool("SMB Autosave")]
+[ExternalToolApplicability.RomWhitelist(
+	CoreSystem.NES,
+	"EA343F4E445A9050D4B4FBAC2C77D0693B1D0922", // U
+	"AB30029EFEC6CCFC5D65DFDA7FBC6E6489A80805")] // E
+public sealed class SMBAutosaveToolForm : ToolFormBase, IExternalToolForm
 {
-	[ExternalTool("SMB Autosave")]
-	[ExternalToolApplicability.RomWhitelist(
-		CoreSystem.NES,
-		"EA343F4E445A9050D4B4FBAC2C77D0693B1D0922", // U
-		"AB30029EFEC6CCFC5D65DFDA7FBC6E6489A80805")] // E
-	public sealed class SMBAutosaveToolForm : ToolFormBase, IExternalToolForm
+	public ApiContainer? _maybeAPIContainer { get; set; }
+
+	private readonly Label _lblLevel = new() { AutoSize = true };
+
+	private string _prevLevel = "1-1";
+
+	private int? _prevSlot = null;
+
+	private ApiContainer APIs
+		=> _maybeAPIContainer!;
+
+	protected override string WindowTitleStatic
+		=> "SMB Autosave";
+
+	public SMBAutosaveToolForm()
 	{
-		public ApiContainer? _maybeAPIContainer { get; set; }
+		ClientSize = new Size(480, 320);
+		SuspendLayout();
+		Controls.Add(_lblLevel);
+		ResumeLayout(performLayout: false);
+		PerformLayout();
+	}
 
-		private readonly Label _lblLevel = new() { AutoSize = true };
+	private string ReadLevel()
+	{
+		var bytes = APIs.Memory.ReadByteRange(0x075CL, 9);
+		return bytes[8] is 0 or 0xFF
+			? _prevLevel // in the main menu
+			: $"{bytes[3] + 1}-{bytes[0] + 1}";
+	}
 
-		private string _prevLevel = "1-1";
+	public override void Restart()
+	{
+		_prevLevel = "1-1"; // ReadLevel returns this when in the main menu, need to reset it
+		_lblLevel.Text = $"You are in World {ReadLevel()}";
+		APIs.EmuClient.StateLoaded += (_, _) => _prevLevel = ReadLevel(); // without this, loading a state would cause UpdateAfter to save a state because the level would be different
+	}
 
-		private int? _prevSlot = null;
-
-		private ApiContainer APIs
-			=> _maybeAPIContainer!;
-
-		protected override string WindowTitleStatic
-			=> "SMB Autosave";
-
-		public SMBAutosaveToolForm()
-		{
-			ClientSize = new Size(480, 320);
-			SuspendLayout();
-			Controls.Add(_lblLevel);
-			ResumeLayout(performLayout: false);
-			PerformLayout();
-		}
-
-		private string ReadLevel()
-		{
-			var bytes = APIs.Memory.ReadByteRange(0x075CL, 9);
-			return bytes[8] is 0 or 0xFF
-				? _prevLevel // in the main menu
-				: $"{bytes[3] + 1}-{bytes[0] + 1}";
-		}
-
-		public override void Restart()
-		{
-			_prevLevel = "1-1"; // ReadLevel returns this when in the main menu, need to reset it
-			_lblLevel.Text = $"You are in World {ReadLevel()}";
-			APIs.EmuClient.StateLoaded += (_, _) => _prevLevel = ReadLevel(); // without this, loading a state would cause UpdateAfter to save a state because the level would be different
-		}
-
-		protected override void UpdateAfter()
-		{
-			var level = ReadLevel();
-			if (level == _prevLevel) return; // no change, short-circuit
-			// else the player has just gone to the next level
-			var nextSlot = ((_prevSlot ?? 0) + 1) % 10;
-			APIs.SaveState.SaveSlot(nextSlot);
-			_lblLevel.Text = $"You are in World {level}, load slot {nextSlot} to restart";
-			if (_prevSlot is not null) _lblLevel.Text += $" or {_prevSlot} to go back to {_prevLevel}";
-			_prevSlot = nextSlot;
-			_prevLevel = level;
-		}
+	protected override void UpdateAfter()
+	{
+		var level = ReadLevel();
+		if (level == _prevLevel) return; // no change, short-circuit
+		// else the player has just gone to the next level
+		var nextSlot = ((_prevSlot ?? 0) + 1) % 10;
+		APIs.SaveState.SaveSlot(nextSlot);
+		_lblLevel.Text = $"You are in World {level}, load slot {nextSlot} to restart";
+		if (_prevSlot is not null) _lblLevel.Text += $" or {_prevSlot} to go back to {_prevLevel}";
+		_prevSlot = nextSlot;
+		_prevLevel = level;
 	}
 }
 ```
