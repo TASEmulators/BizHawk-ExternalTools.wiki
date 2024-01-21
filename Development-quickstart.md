@@ -224,21 +224,21 @@ There are over a dozen APIs available, mostly the same as in Lua. In .NET, these
 EmuHawk will try to pass your tool an object which inherits the API interface when you apply the `[OptionalApi]` attribute to a mutable property:
 ```csharp
 [OptionalApi]
-public IGameInfoApi? _maybeGameInfoAPI { get; set; }
+public IEmulationApi? _maybeEmulationAPI { get; set; }
 
 public override void Restart()
-	=> lblLoadedGame.Text = _maybeGameInfoAPI?.GetRomName() ?? "(no game info available)"; // where `lblLoadedGame` is a `Label`, initialised in the constructor
+	=> lblLoadedGame.Text = _maybeEmulationAPI?.GetGameInfo()?.Name ?? "(no game info available)"; // where `lblLoadedGame` is a `Label`, initialised in the constructor
 ```
 If you instead use the `[RequiredApi]` attribute, EmuHawk will refuse to load your tool if it fails to fulfil the API. That only happens when something goes wrong, so it's easier to just assume everything is working:
 ```csharp
 [RequiredApi]
-public IGameInfoApi? _maybeGameInfoAPI { get; set; }
+public IEmulationApi? _maybeEmulationAPI { get; set; }
 
-private IGameInfoApi GameInfoAPI
-	=> _maybeGameInfoAPI!; // you could also inline this, using the `!` operator everywhere, just remember that a null value means the constructor hasn't finished (these props are set after the ctor) or something has gone wrong
+private IEmulationApi EmulationAPI
+	=> _maybeEmulationAPI!; // you could also inline this, using the `!` operator everywhere, just remember that a null value means the constructor hasn't finished (these props are set after the ctor) or something has gone wrong
 
 public override void Restart()
-	=> lblLoadedGame.Text = GameInfoAPI.GetRomName();
+	=> lblLoadedGame.Text = EmulationAPI.GetGameInfo()?.Name;
 ```
 And doing this for every API you want to use would be annoying, so to save you the trouble there's an `ApiContainer` which holds all of them:
 ```csharp
@@ -248,7 +248,7 @@ private ApiContainer APIs
 	=> _maybeAPIContainer!;
 
 public override void Restart()
-	=> lblLoadedGame.Text = APIs.GameInfo.GetRomName();
+	=> lblLoadedGame.Text = APIs.Emulation.GetGameInfo()?.Name;
 ```
 
 > In case you missed it: `[RequiredApi]`/`[OptionalApi]` properties don't get an object assigned to them until **after the constructor** has finished. The same is true of `ApiContainer` properties.
@@ -267,10 +267,11 @@ using System.Windows.Forms;
 
 using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk;
+using BizHawk.Emulation.Common;
 
 [ExternalTool("SMB Autosave")]
-[ExternalToolApplicability.RomWhitelist(
-	CoreSystem.NES,
+[ExternalToolApplicability.RomList(
+	VSystemID.Raw.NES,
 	"EA343F4E445A9050D4B4FBAC2C77D0693B1D0922", // U
 	"AB30029EFEC6CCFC5D65DFDA7FBC6E6489A80805")] // E
 public sealed class SMBAutosaveToolForm : ToolFormBase, IExternalToolForm {
