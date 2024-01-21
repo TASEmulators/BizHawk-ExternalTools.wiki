@@ -1,18 +1,17 @@
 Looking to make your own external tool? All you need is a bit of C# experience and the following:
-- .NET Core SDK 6.0
-	- on Linux: usually `dotnet-sdk-6.0`, full instructions on [MSDN](https://docs.microsoft.com/en-gb/dotnet/core/install/linux)
-	- on Windows: comes with VS2022, or can be [downloaded separately](https://dotnet.microsoft.com/download/dotnet/6.0), full instructions on [MSDN](https://docs.microsoft.com/en-gb/dotnet/core/install/windows#download-and-manually-install)
+- .NET Core SDK 8.0
+	- on Linux: usually `dotnet-sdk-8.0`, full instructions on [Microsoft Learn (MSDN)](https://learn.microsoft.com/en-gb/dotnet/core/install/linux)
+	- on Windows: comes with VS2022, or can be [downloaded separately](https://dotnet.microsoft.com/download/dotnet/8.0), full instructions on [Microsoft Learn (MSDN)](https://learn.microsoft.com/en-gb/dotnet/core/install/windows?tabs=net80#install-with-windows-installer)
 - A C#/.NET IDE
-	- On Windows, Microsoft's [Visual Studio 2022](https://visualstudio.microsoft.com/vs) is recommended for working with BizHawk. The Community edition is free for anyone with a Microsoft account.
-	- On any platform, [JetBrains Rider](https://jetbrains.com/rider) (requires license / product key) or [VS Code](https://code.visualstudio.com) may also be used.
+	- On Windows, Microsoft's [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) (at time of writing, the download button is below the ad for GitHub Copilot) is recommended for working with BizHawk. The Community edition is free for anyone with a Microsoft account.
+	- On any platform, [JetBrains Rider](https://www.jetbrains.com/rider/) (requires license / product key) or [VS Code](https://code.visualstudio.com) may also be used.
 	- You can theoretically use any IDE or text editor, vi for example, and build using the dotnet CLI. This is a bad idea for beginners.
 - BizHawk
-	- Building from source is optional, you only need the pre-built assemblies. 2.6.2 can be downloaded [here](https://github.com/TASVideos/BizHawk/releases/tag/2.6.2).
+	- Building from source is optional, you only need the pre-built assemblies (from the [2.9.1 release page](https://github.com/TASVideos/BizHawk/releases/tag/2.9.1)).
 
 It's theoretically possible to use [F#](https://github.com/TASEmulators/BizHawk/tree/ext-tool-fsharp) or VB.NET instead of C#. No-one's been foolish enough to try yet. (Except me, see F# link --yoshi)
 
-The rest of this guide is aimed at 2.6.2. You may be able to follow along while referencing an older version, but this is not recommended.
-> Note: I haven't had time to double-check this guide against 2.9, but it should be identical modulo [a few changes to method signatures](https://github.com/TASEmulators/BizHawk-ExternalTools/wiki/Partial-changelog-for-ApiHawk). —Yoshi
+The rest of this guide is aimed at 2.9.1. You may be able to follow along while referencing an older version, but this is not recommended.
 
 Jump to:
 - [Setup](#setup)
