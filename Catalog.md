@@ -30,7 +30,7 @@ Creates hitbox overlay and vital information display for Ecco series games.
 # GeneticAlgorithmBot
 by [tommai78101](https://github.com/tommai78101)
 
-- for BizHawk 2.9: [binaries](https://github.com/tommai78101/Bizhawk-GeneticAlgorithmBot/releases/tag/1.0.2), [upstream source](https://github.com/tommai78101/Bizhawk-GeneticAlgorithmBot/tree/f46d515e32ceb727dd3c6dceb212e16b75026da5)
+- for BizHawk 2.9: [binaries](https://github.com/tommai78101/Bizhawk-GeneticAlgorithmBot/releases/tag/1.0.3), [upstream source](https://github.com/tommai78101/Bizhawk-GeneticAlgorithmBot/tree/2cc27f0e99db6f5bb8449c2e25efc099c014b1c7)
 
 # Pokebot
 by [Kakumi](https://github.com/Kakumi)
