@@ -1,3 +1,4 @@
+<!-- TODO a template project w/ Flake -->
 Looking to make your own external tool? All you need is a bit of C# experience and the following:
 - .NET Core SDK 8.0
 	- on Linux: usually `dotnet-sdk-8.0`, full instructions on [Microsoft Learn (MSDN)](https://learn.microsoft.com/en-gb/dotnet/core/install/linux)
