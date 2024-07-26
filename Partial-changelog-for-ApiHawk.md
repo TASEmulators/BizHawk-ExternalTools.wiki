@@ -1,7 +1,7 @@
 2.9.1 to 2.9.2 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
 - Remove the deprecated `IGameInfoApi` library. [commit](https://github.com/TASEmulators/BizHawk/commit/155ea9ac7976965aa1d7f8366a2434a4552df266)
 - Remove the deprecated attributes `[RomWhitelist]`, `[SingleRom(CoreSystem, string)]`, and `[SingleSystem(CoreSystem)]`. [commit](https://github.com/TASEmulators/BizHawk/commit/64a6700cc7f234e5bfeeb5e2a77503ae129111bd)
-- Replace the implementation of `IGuiApi`. Parity with the old implementation is a goal, but there may be bugs. TODO link commit(s)
+- Rewrite most of `GuiApi` (the implementation of `IGuiApi`). Parity with the old implementation is a goal, but there may be bugs. TODO link commit(s)
 
 2.9 to 2.9.1:
 - (no changes)
