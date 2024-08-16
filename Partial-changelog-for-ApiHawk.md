@@ -1,4 +1,5 @@
 2.9.1 to 2.9.2 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+- Fix signature of `IMemoryApi.WriteFloat` (the value param is now `float` and not `double`—the implementation was converting it to a `float` anyway). [commit](https://github.com/TASEmulators/BizHawk/commit/60366c13b5c9ef66f174b50d6efbc0e053514c0d)
 - Add an overload `IGuiApi.WithSurface(DisplaySurfaceID, Action<IGuiApi>)` and deprecate the old one. [commit](https://github.com/TASEmulators/BizHawk/commit/1bc1f1b3d20c7364322f4f2251a7998691e37478)
 	- For the time being, there will be no difference between using the lambda parameter as instructed, and discarding it and continuing to make calls to whatever `IGuiApi` instance you were using.
 - Remove the deprecated `IGameInfoApi` library. [commit](https://github.com/TASEmulators/BizHawk/commit/155ea9ac7976965aa1d7f8366a2434a4552df266)
