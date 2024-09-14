@@ -130,7 +130,7 @@ using BizHawk.Client.EmuHawk;
 
 [ExternalTool("MyTool")]
 public sealed class MyToolForm : ToolFormBase, IExternalToolForm {
-	protected override string WindowTitleStatic // required when superclass is ToolFormBase
+	protected override string WindowTitleStatic // required when superclass is ToolFormBase or FormBase
 		=> "MyTool";
 
 	// ...
