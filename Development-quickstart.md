@@ -185,7 +185,7 @@ public sealed partial class MyToolForm : ToolFormBase, IExternalToolForm {
 
 And note that either way, `Control`s must be assigned to fields if you want to read from / write to them. This includes in `Restart()` (read on).
 You may find the `Control`s in the `BizHawk.WinForms.Controls` assembly useful when designing your UI, especially when trying to create "responsive" layouts programmatically.
-No further help with WinForms will be given in this guide.
+No further help with WinForms will be given in this guide. Its API reference is [here on MSDN](https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms?view=netframework-4.8).
 
 If you have experience with the Lua API, you may be wondering where the main `frameadvance` loop is. Initialisation code, anything that would be before the main loop in Lua, goes in either the constructor or `Restart`, and code which should run once per frame goes in `UpdateAfter`:
 ```csharp
