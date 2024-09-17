@@ -243,6 +243,7 @@ public override void Restart()
 ```
 And doing this for every API you want to use would be annoying, so to save you the trouble there's an `ApiContainer` which holds all of them:
 ```csharp
+// don't need [RequiredApi]
 public ApiContainer? _maybeAPIContainer { get; set; }
 
 private ApiContainer APIs
