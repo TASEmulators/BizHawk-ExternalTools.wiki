@@ -7,3 +7,4 @@ These Lua scripts deserve a special mention, even though they're not ext. tools:
 - [NDS-Ironmon-Tracker](https://github.com/Brian0255/NDS-Ironmon-Tracker) (gen. IV+V) by [Brian0255](https://github.com/Brian0255)
 - [OoT Randomizer Multiworld](https://github.com/TestRunnerSRL/bizhawk-co-op) (netplay) by [TestRunner](https://github.com/TestRunnerSRL)
 - [N64 Graphical Input Display](https://github.com/theballaam96/BizInputs) by [theballaam96](https://github.com/theballaam96)
+- [PokeLua](https://github.com/Real96/PokeLua) by [Real96](https://github.com/Real96)
