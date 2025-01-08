@@ -1,7 +1,7 @@
 2.10 to 2.10.1 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
 - (nothing yet)
 
-2.9.1 to 2.10 (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+2.9.1 to 2.10:
 - meta: The .NET 8 SDK is now required for working with BizHawk. The VS installer will automatically include this with VS2022 updates.
 - Fix confusing failures when an `ApiContainer` prop is accidentally marked with `[RequiredApi]`/`[OptionalApi]`. [commit](https://github.com/TASEmulators/BizHawk/commit/4b454a675a557996212b7b62dd3ba9476fe08d8b)
 - Ext. tools now receive `ToolFormUpdateType.General` events regularly while paused (and while unpaused! you should have been checking the enum anyway). [commit](https://github.com/TASEmulators/BizHawk/commit/5eb2cd8cb128928fc4fd9af00010a5d74c99adcd)
