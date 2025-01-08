@@ -8,11 +8,11 @@ Looking to make your own external tool? All you need is a bit of C# experience a
 	- On any platform, [JetBrains Rider](https://www.jetbrains.com/rider/) (requires license / product key) or [VS Code](https://code.visualstudio.com) may also be used.
 	- You can theoretically use any IDE or text editor, vi for example, and build using the dotnet CLI. This is a bad idea for beginners.
 - BizHawk
-	- Building from source is optional, you only need the pre-built assemblies (from the [2.10 release page](https://github.com/TASVideos/BizHawk/releases/tag/2.10)).
+	- Building from source is optional, you only need the pre-built assemblies (from the [2.10 release page](https://github.com/TASVideos/BizHawk/releases/2.10)).
 
 It's theoretically possible to use [F#](https://github.com/TASEmulators/BizHawk/tree/ext-tool-fsharp) or VB.NET instead of C#. No-one's been foolish enough to try yet. (Except me, see F# link --yoshi)
 
-The rest of this guide is aimed at 2.9.1. You may be able to follow along while referencing an older version, but this is not recommended.
+The rest of this guide is aimed at 2.10. You may be able to follow along while referencing an older version, but this is not recommended.
 
 Jump to:
 - [Setup](#setup)
