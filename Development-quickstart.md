@@ -5,7 +5,7 @@ Looking to make your own external tool? All you need is a bit of C# experience a
 	- on Windows: comes with VS2022, or can be [downloaded separately](https://dotnet.microsoft.com/download/dotnet/8.0), full instructions on [Microsoft Learn (MSDN)](https://learn.microsoft.com/en-gb/dotnet/core/install/windows?tabs=net80#install-with-windows-installer)
 - A C#/.NET IDE
 	- On Windows, Microsoft's [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) is recommended for working with BizHawk. The Community edition is free for anyone with a Microsoft account.
-	- On any platform, [JetBrains Rider](https://www.jetbrains.com/rider/) (requires license / product key) or [VS Code](https://code.visualstudio.com) may also be used.
+	- On any platform, [JetBrains Rider](https://www.jetbrains.com/rider/) (free with account) or [VS Code](https://code.visualstudio.com) may also be used.
 	- You can theoretically use any IDE or text editor, vi for example, and build using the dotnet CLI. This is a bad idea for beginners.
 - BizHawk
 	- Building from source is optional, you only need the pre-built assemblies (from the [2.10 release page](https://github.com/TASVideos/BizHawk/releases/2.10)).
