@@ -200,20 +200,18 @@ protected override void UpdateAfter() {
 }
 ```
 
-The paradigm shifts from Lua (apart from the language differences) are knowing where to put initialisation code (can't use APIs from the constructor, read on) and, assuming you're porting `gui.*` to WinForms, reworking UI events to work across threads.
+The paradigm shifts from Lua (apart from the language differences) are knowing where to put initialisation code (can't use APIs from the constructor, read on) and, if you need to port `forms.*` etc. calls to WinForms, reworking UI events to work across threads.
 
-> As of 2.5.2, the full execution order when loading an ext. tool is:
+> As of 2.10, the full execution order when loading an ext. tool is:
 > - `Activator.CreateInstance` / default constructor
 > - `Form.Owner` prop setter
-> - `ApiInjector.UpdateApis` (`[RequiredService]`/`[OptionalService]` props)
-> - `ServiceInjector.UpdateServices` (`[RequiredApi]`/`[OptionalApi]` props)
+> - `ServiceInjector.UpdateServices` (`[RequiredService]`/`[OptionalService]` props)
+> - `ApiInjector.UpdateApis` (`[RequiredApi]`/`[OptionalApi]` props)
 > - setters of props inherited from `FormBase`/`ToolFormBase`
 > - `IToolFormAutoConfig` stuff
 > - `[ConfigPersist]` stuff
 > - `IToolForm.Restart`
 > - `Form.Show`
-
-> TODO double-check the above in 2.8/2.9
 
 Along with `[ExternalTool]`, you can apply one of the `[ExternalToolApplicability.*]` attributes to disallow your tool from being used with systems or roms it wasn't intended for. There's also `[ExternalToolEmbeddedIcon]` for displaying an icon in the External Tools menu—check [the HelloWorld sample](https://github.com/TASVideos/BizHawk/tree/2.10/ExternalToolProjects/HelloWorld) for how to use that.
 
