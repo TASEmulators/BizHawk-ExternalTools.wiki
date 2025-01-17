@@ -82,7 +82,7 @@ On Linux, you can use this simple shell script that does both steps (write this 
 set -e
 cd "$(dirname "$0")/src"
 dotnet build
-../BizHawk/EmuHawkMono.sh --mono-no-redirect --open-ext-tool-dll=MyTool
+exec ../BizHawk/EmuHawkMono.sh --open-ext-tool-dll=MyTool "$@"
 ```
 
 On Windows, build with your IDE, or from the command-line with `dotnet build` (in `MyTool\src`). Then, run with `.\EmuHawk.exe --open-ext-tool-dll=MyTool` (in `MyTool\BizHawk`).
@@ -118,7 +118,7 @@ public sealed class MyToolForm : Form, IExternalToolForm {
 	// ...
 }
 ```
-If you've copied this into your IDE you'll have noticed that this is still missing implementations for `IExternalToolForm`.
+If you've copied this into your IDE you'll have noticed that this is still missing implementations for `IToolForm` (`IExternalToolForm`'s parent interface).
 We have a class `ToolFormBase` which provides default implementations, and does a few other things:
 ```csharp
 namespace Net.MyStuff.MyTool;
@@ -136,7 +136,7 @@ public sealed class MyToolForm : ToolFormBase, IExternalToolForm {
 ```
 `ToolFormBase` inherits `Form` so it still participates in WinForms.
 
-> The rest of this guide assumes that your tool inherits just `ToolFormBase` and `IExternalToolForm`, as in the above example. You are free to add interfaces as necessary, but if you change superclass, members of `ToolFormBase` will obviously not be usable. The most common problem will be a missing "update" method. You can reimplement these, or put the code in `UpdateValues`, see the [source for `ToolFormBase.UpdateValues`](https://github.com/TASVideos/BizHawk/blob/c5e6aadb0e4cf697385d29c2a481a3ae0017145e/src/BizHawk.Client.EmuHawk/tools/ToolFormBase.cs#L35-L55).
+> The rest of this guide assumes that your tool inherits just `ToolFormBase` and `IExternalToolForm`, as in the above example. You are free to add interfaces as necessary, but if you change superclass, members of `ToolFormBase` will obviously not be usable. The most common problem will be a missing "update" method. You can reimplement these—see [the source for `ToolFormBase.UpdateValues`](https://github.com/TASVideos/BizHawk/blob/c5e6aadb0e4cf697385d29c2a481a3ae0017145e/src/BizHawk.Client.EmuHawk/tools/ToolFormBase.cs#L35-L55)—or move the relevant code into `UpdateValues`.
 
 Whichever superclass you pick, WinForms UI elements can be created programmatically:
 ```csharp
@@ -162,7 +162,7 @@ public sealed class MyToolForm : ToolFormBase, IExternalToolForm {
 	}
 }
 ```
-...or using a WYSIWYG editor in VS or Rider:
+...or (on Windows only) using a WYSIWYG editor in VS2022 or Rider:
 ```csharp
 namespace Net.MyStuff.MyTool;
 
@@ -215,7 +215,7 @@ The paradigm shifts from Lua (apart from the language differences) are knowing w
 
 > TODO double-check the above in 2.8/2.9
 
-Along with `[ExternalTool]`, you can apply one of the `[ExternalToolApplicability.*]` attributes to disallow your tool from being used with systems or roms it wasn't intended for. There's also `[ExternalToolEmbeddedIcon]` for displaying an icon in the External Tools menu—check the [HelloWorld tool source](https://github.com/TASVideos/BizHawk/tree/2.6.2/ExternalToolProjects/HelloWorld) for how to use that.
+Along with `[ExternalTool]`, you can apply one of the `[ExternalToolApplicability.*]` attributes to disallow your tool from being used with systems or roms it wasn't intended for. There's also `[ExternalToolEmbeddedIcon]` for displaying an icon in the External Tools menu—check [the HelloWorld sample](https://github.com/TASVideos/BizHawk/tree/2.10/ExternalToolProjects/HelloWorld) for how to use that.
 
 # Using the APIs
 
@@ -237,7 +237,7 @@ private IEmulationApi EmulationAPI
 	=> _maybeEmulationAPI!; // you could also inline this, using the `!` operator everywhere, just remember that a null value means the constructor hasn't finished (these props are set after the ctor) or something has gone wrong
 
 public override void Restart()
-	=> lblLoadedGame.Text = EmulationAPI.GetGameInfo()?.Name;
+	=> lblLoadedGame.Text = EmulationAPI.GetGameInfo()?.Name ?? "(no game info available)";
 ```
 And doing this for every API you want to use would be annoying, so to save you the trouble there's an `ApiContainer` which holds all of them:
 ```csharp
@@ -248,7 +248,7 @@ private ApiContainer APIs
 	=> _maybeAPIContainer!;
 
 public override void Restart()
-	=> lblLoadedGame.Text = APIs.Emulation.GetGameInfo()?.Name;
+	=> lblLoadedGame.Text = APIs.Emulation.GetGameInfo()?.Name ?? "(no game info available)";
 ```
 
 > In case you missed it: `[RequiredApi]`/`[OptionalApi]` properties don't get an object assigned to them until **after the constructor** has finished. The same is true of `ApiContainer` properties.
@@ -316,6 +316,7 @@ public sealed class SMBAutosaveToolForm : ToolFormBase, IExternalToolForm {
 		// else the player has just gone to the next level
 		var nextSlot = ((_prevSlot ?? 0) + 1) % 10;
 		APIs.SaveState.SaveSlot(nextSlot);
+		//TODO can the UX be improved here? read on...
 		_lblLevel.Text = $"You are in World {level}, load slot {nextSlot} to restart";
 		if (_prevSlot is not null) _lblLevel.Text += $" or {_prevSlot} to go back to {_prevLevel}";
 		_prevSlot = nextSlot;
@@ -324,7 +325,7 @@ public sealed class SMBAutosaveToolForm : ToolFormBase, IExternalToolForm {
 }
 ```
 
-If you build and run that as-is, you might notice that it doesn't change which slot is selected for quick-loading (as shown in the status bar). That's (currently) not exposed in any of the APIs, which means you'll need to resort to hacks.
+If you build and run that as-is, you might notice that it doesn't change which slot is selected for quick-loading (as shown in the status bar). That's not exposed in any of the APIs (at time of writing), which means you'll need to resort to hacks.
 
 # Hacks
 
