@@ -1,4 +1,7 @@
-2.10 to 2.10.1 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+2.11 to 2.11.1 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+- (none yet)
+
+2.10 to 2.11:
 - Renamed `ICommApi.HTTP.ExecPost` to `ExecPostAsForm`. [commit](https://github.com/TASEmulators/BizHawk/commit/08dd34f42bc3419fcc7821af1be0ae0cc931bcd4)
 - Relaxed type of `ICommApi.HTTP.Post`'s `content` param, and added an optional param `bool sendAdvanceRequest`. [commit 1](https://github.com/TASEmulators/BizHawk/commit/88c54d11b6d888182cac96f54679db9a68a34e56), [commit 2](https://github.com/TASEmulators/BizHawk/commit/41547824aa29eef70229ea0e2abdd75d36ab2091)
 
