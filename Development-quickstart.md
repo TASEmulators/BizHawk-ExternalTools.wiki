@@ -79,7 +79,7 @@ You can now open `MyTool.csproj` in your IDE and let it build up various caches.
 
 On Linux, you can use this simple shell script that does both steps (write this to `MyTool/build_and_run.sh` and `chmod +x`):
 ```sh
-#!/bin/sh
+#!/usr/bin/env sh
 set -e
 cd "$(dirname "$0")/src"
 dotnet build
