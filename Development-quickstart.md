@@ -2,9 +2,9 @@
 Looking to make your own external tool? All you need is a bit of C# experience and the following:
 - .NET Core SDK 8.0
 	- on Linux: usually `dotnet-sdk-8.0`, full instructions on [Microsoft Learn](https://learn.microsoft.com/en-gb/dotnet/core/install/linux)
-	- on Windows: comes with VS2022, or can be [downloaded separately](https://dotnet.microsoft.com/download/dotnet/8.0), full instructions on [Microsoft Learn](https://learn.microsoft.com/en-gb/dotnet/core/install/windows?tabs=net80#install-with-windows-installer)
+	- on Windows: comes with VS2026, or can be [downloaded separately](https://dotnet.microsoft.com/download/dotnet/8.0), full instructions on [Microsoft Learn](https://learn.microsoft.com/en-gb/dotnet/core/install/windows?tabs=net80#install-with-windows-installer)
 - A C#/.NET IDE
-	- On Windows, Microsoft's [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) is recommended for working with BizHawk. The Community edition is free for anyone with a Microsoft account.
+	- On Windows, Microsoft's [Visual Studio 2026](https://visualstudio.microsoft.com/vs/) is recommended for working with BizHawk. The Community edition is free for anyone with a Microsoft account.
 	- On any platform, [JetBrains Rider](https://www.jetbrains.com/rider/) (free with account) or [VS Code](https://code.visualstudio.com) may also be used.
 	- You can theoretically use any IDE or text editor, vi for example, and build using the dotnet CLI. This is a bad idea for beginners.
 - BizHawk
@@ -163,7 +163,7 @@ public sealed class MyToolForm : ToolFormBase, IExternalToolForm {
 	}
 }
 ```
-...or (on Windows only) using a WYSIWYG editor in VS2022 or Rider:
+...or (on Windows only) using a WYSIWYG editor in VS2026 or Rider:
 ```csharp
 namespace Net.MyStuff.MyTool;
 
