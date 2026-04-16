@@ -45,6 +45,7 @@ Write this to `MyTool.csproj` (this will not be explained in this guide):
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
+		<CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
 		<LangVersion>12.0</LangVersion>
 		<Nullable>enable</Nullable>
 		<TargetFramework>net48</TargetFramework>
