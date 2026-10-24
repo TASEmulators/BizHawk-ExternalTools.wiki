@@ -1,5 +1,9 @@
-2.11 to 2.11.1 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
-- (none yet)
+2.11.1 to 2.11.2 dev (*note: changes to ApiHawk in dev builds may not make it into the next release*):
+- meta: The .NET 10 SDK is now required for working with BizHawk. The VS installer will automatically include this with VS2026 updates.
+- (TODO)
+
+2.11 to 2.11.1
+- (TODO)
 
 2.10 to 2.11:
 - Renamed `ICommApi.HTTP.ExecPost` to `ExecPostAsForm`. [commit](https://github.com/TASEmulators/BizHawk/commit/08dd34f42bc3419fcc7821af1be0ae0cc931bcd4)
