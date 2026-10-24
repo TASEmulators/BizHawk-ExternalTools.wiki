@@ -1,8 +1,8 @@
 <!-- TODO a template project w/ Flake -->
 Looking to make your own external tool? All you need is a bit of C# experience and the following:
-- .NET Core SDK 8.0
-	- on Linux: usually `dotnet-sdk-8.0`, full instructions on [Microsoft Learn](https://learn.microsoft.com/en-gb/dotnet/core/install/linux)
-	- on Windows: comes with VS2026, or can be [downloaded separately](https://dotnet.microsoft.com/download/dotnet/8.0), full instructions on [Microsoft Learn](https://learn.microsoft.com/en-gb/dotnet/core/install/windows?tabs=net80#install-with-windows-installer)
+- .NET Core SDK 10.0
+	- on Linux: usually `dotnet-sdk-10.0`, full instructions on [Microsoft Learn](https://learn.microsoft.com/en-gb/dotnet/core/install/linux)
+	- on Windows: comes with VS2026, or can be [downloaded separately](https://dotnet.microsoft.com/download/dotnet/10.0), full instructions on [Microsoft Learn](https://learn.microsoft.com/en-gb/dotnet/core/install/windows?tabs=net80#install-with-windows-installer)
 - A C#/.NET IDE
 	- On Windows, Microsoft's [Visual Studio 2026](https://visualstudio.microsoft.com/vs/) is recommended for working with BizHawk. The Community edition is free for anyone with a Microsoft account.
 	- On any platform, [JetBrains Rider](https://www.jetbrains.com/rider/) (free with account) or [VS Code](https://code.visualstudio.com) may also be used.
